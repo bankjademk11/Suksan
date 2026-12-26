@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SukSan Story — สร้างบอร์ดสตอรี่ความทรงจำ HTML5</title>
-  <meta name="description" content="เลือกรูปภาพความทรงจำ เลือกธีมเทศกาล คริสต์มาส ปีใหม่ วันเกิด พร้อม 6 แอนิเมชัน และเพลงประกอบ ส่งออกเป็นไฟล์ HTML5 เดี่ยวๆ ได้ทันที" />
+  <meta name="description" content="ส่งความทรงจำเป็นการ์ดรูปถ่าย เลือกจาก 20 ธีมสำหรับคู่รัก คริสต์มาส ปีใหม่ วันเกิด และการเดินทาง พร้อมเพลงและเอฟเฟกต์ เปิดได้ออฟไลน์" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Mali:wght@400;500;600&family=Noto+Sans+Lao:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -41,20 +41,20 @@
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
           <polygon points="5 3 19 12 5 21 5 3" />
         </svg>
-        <span data-i18n="createBtnShort">สร้างสตอรี่</span>
+        <span data-i18n="createBtn">เล่นสตอรี่</span>
       </button>
     </div>
   </header>
+
+  <div class="mobile-tabs" role="group">
+    <button type="button" class="mobile-tab active" aria-pressed="true" data-tab="edit" data-i18n="tabEdit">แก้ไขการ์ด</button>
+    <button type="button" class="mobile-tab" aria-pressed="false" data-tab="board" data-i18n="tabBoard">ดูหน้าปก</button>
+  </div>
 
   <!-- Main Creator Studio -->
   <main class="studio">
     <aside class="editor-panel">
       <div class="editor-scroll">
-        <div class="mobile-tabs" role="tablist">
-          <button type="button" class="mobile-tab active" data-tab="edit" data-i18n="tabEdit">จัดการรูป &amp; เรื่องราว</button>
-          <button type="button" class="mobile-tab" data-tab="board" data-i18n="tabBoard">ดูตัวอย่างบอร์ด</button>
-        </div>
-
         <!-- 01. Occasion Quick Preset -->
         <section class="control-section">
           <div class="section-head">
@@ -62,6 +62,10 @@
             <h2 data-i18n="stepOccasion">เลือกโอกาส / เทศกาล</h2>
           </div>
           <div class="occasion-grid" id="occasionGrid"></div>
+          <div class="theme-shortcuts">
+            <div id="suggestedThemes"></div>
+            <button type="button" class="text-link-btn" id="browseThemes" data-i18n="browseThemes">ดูทั้ง 20 ธีม</button>
+          </div>
         </section>
 
         <!-- 02. Multi-Photo Memory Gallery -->
@@ -69,7 +73,7 @@
           <div class="section-head">
             <span class="step-num">02</span>
             <h2 data-i18n="stepGallery">เลือกรูปความทรงจำ</h2>
-            <span class="count-pill" id="photoCountPill">4 / 12</span>
+            <span class="count-pill" id="photoCountPill" aria-live="polite">0 / 12</span>
           </div>
 
           <div class="dropzone" id="galleryDropzone" tabindex="0" role="button">
@@ -82,7 +86,7 @@
               </svg>
             </div>
             <p class="dropzone-title" data-i18n="dropTitle">เพิ่มรูปภาพจากแกลเลอรี (เลือกได้หลายรูป)</p>
-            <p class="dropzone-hint" data-i18n="dropHint">สูงสุด 12 รูป · คลิกหรือลากวางที่นี่</p>
+            <p class="dropzone-hint" id="galleryHint">เพิ่มได้ 12 รูป · รูปของคุณจะแทนที่รูปตัวอย่าง</p>
           </div>
 
           <div class="gallery-toolbar">
@@ -96,47 +100,16 @@
             <button type="button" class="text-link-btn muted" id="clearPhotosBtn" data-i18n="clearPhotos">ล้างทั้งหมด</button>
           </div>
 
-          <div class="memory-list" id="memoryList"></div>
+          <details class="gallery-details" id="galleryDetails">
+            <summary><span id="galleryLabel"></span><span id="galleryStrip" aria-hidden="true"></span></summary>
+            <div class="memory-list" id="memoryList"></div>
+          </details>
         </section>
 
-        <!-- 03. Themes (9 Unique Artworks!) -->
+        <!-- 03. Story Copy -->
         <section class="control-section">
           <div class="section-head">
             <span class="step-num">03</span>
-            <h2 data-i18n="stepTheme">เทมเพลตบรรยากาศ (9 ธีม)</h2>
-          </div>
-          <div class="theme-grid" id="themeGrid"></div>
-        </section>
-
-        <!-- 04. Animation, Particles, Music & Speed -->
-        <section class="control-section">
-          <div class="section-head">
-            <span class="step-num">04</span>
-            <h2 data-i18n="stepMotion">แอนิเมชัน เอฟเฟกต์ &amp; เพลง</h2>
-          </div>
-
-          <div class="sub-label" data-i18n="labelAnim">สไตล์การเปลี่ยนฉาก (6 แบบไม่ซ้ำ)</div>
-          <div class="anim-grid" id="animGrid"></div>
-
-          <div class="sub-label space-top" data-i18n="labelParticle">เอฟเฟกต์ลอยบนฉาก</div>
-          <div class="chip-row" id="particleChips"></div>
-
-          <div class="two-col space-top">
-            <div>
-              <div class="sub-label" data-i18n="labelMusic">เพลงประกอบ</div>
-              <select id="musicSelect" class="select-input"></select>
-            </div>
-            <div>
-              <div class="sub-label" data-i18n="labelSpeed">ความเร็วสไลด์</div>
-              <select id="speedSelect" class="select-input"></select>
-            </div>
-          </div>
-        </section>
-
-        <!-- 05. Story Copy -->
-        <section class="control-section">
-          <div class="section-head">
-            <span class="step-num">05</span>
             <h2 data-i18n="stepStory">ข้อความบนบอร์ด</h2>
           </div>
 
@@ -162,11 +135,48 @@
           </div>
         </section>
 
+        <!-- 04. Themes -->
+        <details class="control-section customize" id="themeDetails">
+          <summary class="section-head">
+            <span class="step-num">04</span>
+            <h2 data-i18n="stepTheme">เลือกธีม</h2>
+            <span class="selection" id="selectedTheme"></span>
+          </summary>
+          <div class="theme-groups" id="themeGroups"></div>
+          <div class="theme-grid" id="themeGrid"></div>
+        </details>
+
+        <!-- 05. Animation, Particles, Music & Speed -->
+        <details class="control-section customize">
+          <summary class="section-head">
+            <span class="step-num">05</span>
+            <h2 data-i18n="stepMotion">แอนิเมชัน เอฟเฟกต์ &amp; เพลง</h2>
+            <span class="selection" id="selectedMotion"></span>
+          </summary>
+
+          <div class="sub-label" data-i18n="labelAnim">สไตล์การเปลี่ยนฉาก (6 แบบไม่ซ้ำ)</div>
+          <div class="anim-grid" id="animGrid"></div>
+
+          <div class="sub-label space-top" data-i18n="labelParticle">เอฟเฟกต์ลอยบนฉาก</div>
+          <div class="chip-row" id="particleChips"></div>
+
+          <div class="two-col space-top">
+            <div>
+              <label class="sub-label" for="musicSelect" data-i18n="labelMusic">เพลงประกอบ</label>
+              <select id="musicSelect" class="select-input"></select>
+            </div>
+            <div>
+              <label class="sub-label" for="speedSelect" data-i18n="labelSpeed">ความเร็วสไลด์</label>
+              <select id="speedSelect" class="select-input"></select>
+            </div>
+          </div>
+        </details>
+
         <!-- 06. Create & Standalone Export -->
         <section class="control-section last-section">
           <div class="section-head">
             <span class="step-num">06</span>
-            <h2 data-i18n="stepCreate">สร้างการ์ดสตอรี่ HTML5</h2>
+            <h2 data-i18n="stepCreate">เล่นและบันทึกการ์ด</h2>
           </div>
 
           <div class="cta-stack">
@@ -174,7 +184,7 @@
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <polygon points="5 3 19 12 5 21 5 3" />
               </svg>
-              <span data-i18n="createBtn">Create &amp; เล่นสตอรี่เต็มจอ</span>
+              <span data-i18n="createBtn">เล่นสตอรี่</span>
             </button>
 
             <button type="button" class="secondary-cta" id="exportHtmlBtn">
@@ -183,12 +193,12 @@
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-              <span data-i18n="exportHtml">ดาวน์โหลดเป็นไฟล์ HTML5 (.html)</span>
+              <span data-i18n="exportHtml">บันทึกการ์ด</span>
             </button>
           </div>
 
           <p class="share-note" data-i18n="exportNote">
-            ฝังรูปความทรงจำ ธีม แอนิเมชัน เอฟเฟกต์ และเพลงทั้งหมดลงในไฟล์ .html เดียว เปิดเล่นได้ทันทีแม้ไม่มีอินเทอร์เน็ต
+            ส่งไฟล์ .html ให้ผู้รับดาวน์โหลดแล้วเปิดในเว็บเบราว์เซอร์ ดูได้แม้ออฟไลน์
           </p>
         </section>
       </div>
@@ -204,7 +214,7 @@
         <div class="board-preview-content">
           <div class="preview-meta-top">
             <span class="year-tag" id="previewTag">DEC 2026 · XMAS</span>
-            <span class="anim-badge" id="previewAnimBadge">Snowglobe Dream</span>
+            <span class="anim-badge" id="previewAnimBadge"></span>
           </div>
 
           <h1 class="preview-title" id="previewTitle">สุขสันต์วันคริสต์มาส &amp; ปีใหม่</h1>
@@ -219,17 +229,34 @@
               <svg class="icon sm" viewBox="0 0 24 24" aria-hidden="true">
                 <polygon points="5 3 19 12 5 21 5 3" />
               </svg>
-              <span data-i18n="playStoryNow">กด Create เพื่อเล่นแอนิเมชันเต็มจอ</span>
+              <span data-i18n="createBtn">เล่นสตอรี่</span>
             </button>
           </div>
         </div>
       </div>
 
       <p class="stage-hint" data-i18n="stageHint">
-        ลองเปลี่ยนธีม แอนิเมชัน หรือเอฟเฟกต์หิมะทางซ้าย แล้วกด Create เพื่อชมของจริง
+        หน้าปกแสดงได้ 4 รูปแรก กดเล่นสตอรี่เพื่อดูทุกรูป
       </p>
     </section>
   </main>
+
+  <div class="mobile-actions">
+      <button type="button" class="primary-cta" id="mobilePlayBtn">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="5 3 19 12 5 21 5 3" />
+        </svg>
+        <span data-i18n="createBtn">เล่นสตอรี่</span>
+      </button>
+      <button type="button" class="secondary-cta" id="mobileSaveBtn">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span data-i18n="exportHtml">บันทึกการ์ด</span>
+      </button>
+  </div>
 
   <!-- Full-Screen Interactive HTML5 Memory Story Board Player -->
   <div class="story-player hidden" id="storyPlayer" role="dialog" aria-modal="true" aria-label="Memory Story Board">
@@ -244,7 +271,7 @@
         <div class="player-brand-mini">
           <span id="playerOccasionTag">DEC 2026</span>
           <span class="dot-sep">·</span>
-          <span id="playerChapterLabel">1 / 6</span>
+          <span id="playerChapterLabel" aria-live="polite">1 / 6</span>
         </div>
 
         <div class="player-btn-group">
@@ -296,6 +323,11 @@
     </button>
 
     <div class="player-stage" id="playerStage"></div>
+    <div class="player-end" id="playerEnd" hidden>
+      <button type="button" class="secondary-cta" id="boardCloseBtn" data-i18n="closeBtn">แก้ไขการ์ด</button>
+      <button type="button" class="secondary-cta" id="boardReplayBtn" data-i18n="replayBtn">เล่นอีกครั้ง</button>
+      <button type="button" class="primary-cta" id="boardExportBtn" data-i18n="exportHtml">บันทึกการ์ด</button>
+    </div>
   </div>
 
   <!-- Lightbox -->
@@ -315,7 +347,11 @@
     </div>
   </div>
 
-  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast hidden" id="toast" role="status" aria-live="polite">
+    <span id="toastMessage"></span>
+    <button type="button" id="undoButton" hidden data-i18n="undo">เลิกทำ</button>
+  </div>
+  <script src="player.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

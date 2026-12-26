@@ -1,6 +1,6 @@
 /* ==========================================================================
-   SukSan Story v2 — 9 Themes (incl. 2 Christmas!), 6 Distinct Motion Engines,
-   4 Occasions, Real Snow/Petals/Sparkles Canvas FX, 3 Web Audio Soundtracks
+   SukSan Story v2 — 20 Themes (incl. 2 Christmas!), 6 Distinct Motion Engines,
+   5 Occasions, Real Snow/Petals/Sparkles Canvas FX, 3 Web Audio Soundtracks
    ========================================================================== */
 
 (() => {
@@ -15,165 +15,287 @@
     th: {
       brandSub: "บอร์ดสตอรี่ความทรงจำ HTML5",
       musicOff: "เปิดเพลง",
-      musicOn: "กำลังเล่น",
-      createBtnShort: "สร้างสตอรี่",
-      tabEdit: "จัดการรูป & เรื่องราว",
-      tabBoard: "ดูตัวอย่างบอร์ด",
-      stepOccasion: "เลือกโอกาส / เทศกาล",
-      stepGallery: "เลือกรูปความทรงจำ",
-      dropTitle: "เพิ่มรูปภาพจากแกลเลอรี (เลือกได้หลายรูป)",
-      dropHint: "สูงสุด 12 รูป · คลิกหรือลากวางที่นี่",
+      musicOn: "ปิดเสียง",
+      tabEdit: "แก้ไขการ์ด",
+      tabBoard: "ดูหน้าปก",
+      stepOccasion: "เลือกโอกาส",
+      stepGallery: "เพิ่มรูปของคุณ",
+      dropTitle: "เลือกรูปจากเครื่อง",
+      dropHint: "เลือกหลายรูปหรือลากมาวางได้ สูงสุด 12 รูป",
       loadDemo: "ใช้รูปตัวอย่าง",
       clearPhotos: "ล้างทั้งหมด",
-      stepTheme: "เทมเพลตบรรยากาศ (9 ธีม)",
-      stepMotion: "แอนิเมชัน เอฟเฟกต์ & เพลง",
+      stepTheme: "เลือกธีม",
+      stepMotion: "เอฟเฟกต์และเพลง",
       labelAnim: "สไตล์การเปลี่ยนฉาก (6 แบบไม่ซ้ำ)",
       labelParticle: "เอฟเฟกต์ลอยบนฉาก",
       labelMusic: "เพลงประกอบ",
       labelSpeed: "ความเร็วสไลด์",
-      stepStory: "ข้อความบนบอร์ด",
-      labelStoryTitle: "ชื่อเรื่องราว / สตอรี่",
+      stepStory: "เขียนคำอวยพร",
+      labelStoryTitle: "ชื่อเรื่อง",
       labelTo: "ถึง (ชื่อผู้รับ)",
       labelFrom: "จาก (ชื่อผู้ส่ง)",
-      labelClosing: "คำอวยพรปิดท้ายบนบอร์ด",
-      stepCreate: "สร้างการ์ดสตอรี่ HTML5",
-      createBtn: "Create & เล่นสตอรี่เต็มจอ",
-      exportHtml: "ดาวน์โหลดเป็นไฟล์ HTML5 (.html)",
-      exportNote: "ฝังรูปความทรงจำ ธีม แอนิเมชัน เอฟเฟกต์ และเพลงทั้งหมดลงในไฟล์ .html เดียว เปิดเล่นได้ทันทีแม้ไม่มีอินเทอร์เน็ต",
+      labelClosing: "คำอวยพรหน้าสุดท้าย",
+      stepCreate: "เล่นและบันทึกการ์ด",
+      createBtn: "เล่นสตอรี่",
+      exportHtml: "บันทึกการ์ด",
+      exportNote: "ส่งไฟล์ .html ให้ผู้รับดาวน์โหลดแล้วเปิดในเว็บเบราว์เซอร์ ดูได้แม้ออฟไลน์",
       cardTo: "แด่",
       cardFrom: "จาก",
-      playStoryNow: "กด Create เพื่อเล่นแอนิเมชันเต็มจอ",
-      stageHint: "ลองเปลี่ยนธีม แอนิเมชัน หรือเอฟเฟกต์หิมะทางซ้าย แล้วกด Create เพื่อชมของจริง",
+      stageHint: "นี่คือภาพหน้าปก กดเล่นสตอรี่เพื่อดูทุกรูปและคำอวยพร",
       captionPlaceholder: "คำบรรยายสั้นๆ...",
       datePlaceholder: "เดือน / ปี",
-      replayBtn: "ดูอีกครั้ง",
-      closeBtn: "กลับไปแก้ไข",
-      toastNeedPhoto: "กรุณาเลือกรูปภาพอย่างน้อย 1 รูปก่อนครับ",
-      toastAdded: "เพิ่มรูปความทรงจำเรียบร้อยแล้ว",
-      toastExported: "ดาวน์โหลดไฟล์ HTML5 (.html) เรียบร้อยแล้ว!",
+      replayBtn: "เล่นอีกครั้ง",
+      closeBtn: "แก้ไขการ์ด",
+      toastNeedPhoto: "เลือกรูปอย่างน้อย 1 รูป หรือใช้รูปตัวอย่าง",
+      demoHint: "เพิ่มได้ 12 รูป · รูปของคุณจะแทนที่รูปตัวอย่าง",
+      confirmDemo: "แทนที่รูปของคุณและคำบรรยายทั้งหมดด้วยรูปตัวอย่างหรือไม่?",
+      importing: "กำลังเตรียมรูปภาพ…",
+      added: n => `เพิ่มแล้ว ${n} รูป`,
+      failed: n => `อ่านไม่ได้ ${n} ไฟล์`,
+      overflow: n => `เต็ม 12 รูป ข้ามไป ${n} รูป`,
+      exportError: "ฝังรูปไม่สำเร็จ โปรดตรวจสอบไฟล์ภาพแล้วลองอีกครั้ง",
+      toastExported: "สร้างไฟล์ .html แล้ว ส่งไฟล์ให้เปิดด้วยเว็บเบราว์เซอร์ได้เลย",
       toastExporting: "กำลังประกอบไฟล์ HTML5 พร้อมรูปภาพทั้งหมด...",
-      particles: { auto: "อัตโนมัติ", snow: "หิมะตก", gold: "ละอองทอง", petals: "กลีบดอกไม้", sparkles: "ประกายดาว", none: "ปิด" },
+      undo: "เลิกทำ",
+      removed: "นำรูปออกแล้ว",
+      confirmClear: "ล้างรูปและคำบรรยายทั้งหมดในการ์ดนี้หรือไม่?",
+      defaultTo: "คนพิเศษของฉัน",
+      defaultFrom: "ด้วยความรัก",
+      samples: "รูปตัวอย่าง",
+      manage: "เรียงรูปและใส่คำบรรยาย",
+      up: "เลื่อนขึ้น",
+      down: "เลื่อนลง",
+      remove: "นำรูปออก",
+      prev: "ก่อนหน้า",
+      next: "ถัดไป",
+      pause: "หยุดชั่วคราว",
+      resume: "เล่นต่อ",
+      zoomHint: "แตะรูปเพื่อดูภาพเต็ม",
+      more: "เลื่อนลงดูรูปทั้งหมด ↓",
+      close: "ปิด",
+      browseThemes: "ดูทั้ง 20 ธีม",
+      groups: { all: "ทั้งหมด", love: "คู่รัก", festive: "เทศกาล", party: "ฉลอง", nature: "ธรรมชาติ" },
+      particles: {
+        auto: "ตามธีม", none: "ปิด", snow: "เกล็ดหิมะ", lights: "ไฟระยิบ", confetti: "กระดาษโปรย", leaves: "ใบไม้",
+        lanterns: "โคมลอย", fireworks: "พลุ", blossom: "ดอกจำปา", petals: "กลีบดอกไม้", gold: "ละอองทอง", hearts: "หัวใจลอย",
+        stars: "ดาวตก", roses: "กลีบกุหลาบ", waves: "คลื่นทะเล", aurora: "แสงเหนือ", ripples: "วงน้ำ", sparkles: "ประกายดาว",
+        embers: "สะเก็ดไฟ", diamonds: "ลายทอ", bubbles: "ฟองสบู่", butterflies: "ผีเสื้อ",
+      },
       tracks: { jingle: "กระดิ่งคริสต์มาส", box: "กล่องดนตรีปีใหม่", piano: "เปียโนอบอุ่น", off: "ปิดเพลง" },
       speeds: { fast: "เร็ว (3.2 วิ)", normal: "ปกติ (4.8 วิ)", slow: "ช้าซึ้ง (6.5 วิ)" },
-      demoMemories: [
-        { src: "assets/demo-mountain.jpg", date: "ก.พ. 2026", caption: "เช้าหมอกจางๆ เหนือขุนเขาวังเวียง" },
-        { src: "assets/demo-cafe.jpg", date: "มี.ค. 2026", caption: "กาแฟเย็นริมโขงยามบ่ายที่แสนสงบ" },
-        { src: "assets/demo-toast.jpg", date: "ส.ค. 2026", caption: "มื้อค่ำและเสียงหัวเราะของพวกเรา" },
-        { src: "assets/demo-sparklers.jpg", date: "ธ.ค. 2026", caption: "คืนคริสต์มาสและประกายไฟเย็นสู่ปีใหม่" },
-      ],
+      demos: {
+        together: ["2026", "รอยยิ้มที่ทำให้วันธรรมดาพิเศษ"],
+        walk: ["2026", "เดินข้างกันจนตะวันลับขอบฟ้า"],
+        mountain: ["ก.พ. 2026", "เช้าหมอกจางๆ เหนือขุนเขาวังเวียง"],
+        cafe: ["มี.ค. 2026", "กาแฟเย็นริมโขงยามบ่ายที่แสนสงบ"],
+        toast: ["ส.ค. 2026", "มื้อค่ำและเสียงหัวเราะของพวกเรา"],
+        sparklers: ["ธ.ค. 2026", "ประกายไฟเย็นส่งท้ายปี"],
+        tree: ["24 ธ.ค. 2026", "คืนที่เราแต่งต้นคริสต์มาส"],
+        gift: ["25 ธ.ค. 2026", "ของขวัญผูกโบสีแดง"],
+        countdown: ["1 ม.ค. 2027", "พลุแรกของปีเหนือแม่น้ำโขง"],
+        cake: ["2026", "หลับตาอธิษฐานก่อนเป่าเทียน"],
+      },
     },
     lo: {
       brandSub: "ບອຣ໌ດສະຕໍຣີຄວາມຊົງຈຳ HTML5",
       musicOff: "ເປີດເພງ",
-      musicOn: "ກຳລັງຫຼິ້ນ",
-      createBtnShort: "ສ້າງສະຕໍຣີ",
-      tabEdit: "ຈັດການຮູບ & ເລື່ອງລາວ",
-      tabBoard: "ເບິ່ງຕົວຢ່າງບອຣ໌ດ",
-      stepOccasion: "ເລືອກໂອກາດ / ເທດສະການ",
-      stepGallery: "ເລືອກຮູບຄວາມຊົງຈຳ",
-      dropTitle: "ເພີ່ມຮູບພາບຈາກແກລເລີຣີ (ເລືອກໄດ້ຫຼາຍຮູບ)",
-      dropHint: "ສູງສຸດ 12 ຮູບ · ກົດ ຫຼື ລາກວາງທີ່ນີ້",
+      musicOn: "ປິດສຽງ",
+      tabEdit: "ແກ້ໄຂກາດ",
+      tabBoard: "ເບິ່ງໜ້າປົກ",
+      stepOccasion: "ເລືອກໂອກາດ",
+      stepGallery: "ເພີ່ມຮູບຂອງທ່ານ",
+      dropTitle: "ເລືອກຮູບຈາກເຄື່ອງ",
+      dropHint: "ເລືອກ ຫຼື ລາກຮູບມາວາງໄດ້ສູງສຸດ 12 ຮູບ",
       loadDemo: "ໃຊ້ຮູບຕົວຢ່າງ",
       clearPhotos: "ລຶບທັງໝົດ",
-      stepTheme: "ເທມເພລດບັນຍາກາດ (9 ທີມ)",
-      stepMotion: "ແອນິເມຊັນ ເອັບເຟັກ & ເພງ",
+      stepTheme: "ເລືອກທີມ",
+      stepMotion: "ເອັບເຟັກ ແລະ ເພງ",
       labelAnim: "ສະໄຕລ໌ການປ່ຽນສາກ (6 ແບບ)",
       labelParticle: "ເອັບເຟັກລອຍເທິງສາກ",
       labelMusic: "ເພງປະກອບ",
       labelSpeed: "ຄວາມໄວສະໄລດ໌",
-      stepStory: "ຂໍ້ຄວາມເທິງບອຣ໌ດ",
-      labelStoryTitle: "ຊື່ເລື່ອງລາວ / ສະຕໍຣີ",
+      stepStory: "ຂຽນຄຳອວຍພອນ",
+      labelStoryTitle: "ຊື່ເລື່ອງ",
       labelTo: "ເຖິງ (ຊື່ຜູ້ຮັບ)",
       labelFrom: "ຈາກ (ຊື່ຜູ້ສົ່ງ)",
-      labelClosing: "ຄຳອວຍພອນປິດທ້າຍເທິງບອຣ໌ດ",
-      stepCreate: "ສ້າງກາດສະຕໍຣີ HTML5",
-      createBtn: "Create & ຫຼິ້ນສະຕໍຣີເຕັມຈໍ",
-      exportHtml: "ດາວໂຫຼດເປັນໄຟລ໌ HTML5 (.html)",
-      exportNote: "ຝັງຮູບຄວາມຊົງຈຳ ທີມ ແອນິເມຊັນ ເອັບເຟັກ ແລະ ເພງທັງໝົດລົງໃນໄຟລ໌ .html ດຽວ ເປີດຫຼິ້ນໄດ້ແມ້ບໍ່ມີອິນເຕີເນັດ",
+      labelClosing: "ຄຳອວຍພອນໜ້າສຸດທ້າຍ",
+      stepCreate: "ຫຼິ້ນ ແລະ ບັນທຶກກາດ",
+      createBtn: "ຫຼິ້ນສະຕໍຣີ",
+      exportHtml: "ບັນທຶກກາດ",
+      exportNote: "ສົ່ງໄຟລ໌ .html ໃຫ້ຜູ້ຮັບດາວໂຫຼດ ແລ້ວເປີດໃນບຣາວເຊີໄດ້ແມ່ນແຕ່ຕອນອອບລາຍ",
       cardTo: "ແດ່",
       cardFrom: "ຈາກ",
-      playStoryNow: "ກົດ Create ເພື່ອຫຼິ້ນແອນິເມຊັນເຕັມຈໍ",
-      stageHint: "ລອງປ່ຽນທີມ ແອນິເມຊັນ ຫຼື ຫິມະຕົກທາງຊ້າຍ ແລ້ວກົດ Create ເພື່ອເບິ່ງຂອງຈິງ",
+      stageHint: "ນີ້ແມ່ນໜ້າປົກ ກົດຫຼິ້ນສະຕໍຣີເພື່ອເບິ່ງທຸກຮູບ ແລະ ຄຳອວຍພອນ",
       captionPlaceholder: "ຄຳບັນຍາຍສັ້ນໆ...",
       datePlaceholder: "ເດືອນ / ປີ",
-      replayBtn: "ເບິ່ງອີກຄັ້ງ",
-      closeBtn: "ກັບໄປແກ້ໄຂ",
-      toastNeedPhoto: "ກະລຸນາເລືອກຮູບພາບຢ່າງໜ້ອຍ 1 ຮູບກ່ອນ",
-      toastAdded: "ເພີ່ມຮູບຄວາມຊົງຈຳຮຽບຮ້ອຍແລ້ວ",
-      toastExported: "ດາວໂຫຼດໄຟລ໌ HTML5 (.html) ຮຽບຮ້ອຍແລ້ວ!",
+      replayBtn: "ຫຼິ້ນອີກຄັ້ງ",
+      closeBtn: "ແກ້ໄຂກາດ",
+      toastNeedPhoto: "ເລືອກຢ່າງໜ້ອຍ 1 ຮູບ ຫຼື ໃຊ້ຮູບຕົວຢ່າງ",
+      demoHint: "ເພີ່ມໄດ້ 12 ຮູບ · ຮູບຂອງທ່ານຈະແທນຮູບຕົວຢ່າງ",
+      confirmDemo: "ແທນທີ່ຮູບ ແລະ ຄຳບັນຍາຍທັງໝົດດ້ວຍຮູບຕົວຢ່າງບໍ?",
+      importing: "ກຳລັງກຽມຮູບ…",
+      added: n => `ເພີ່ມແລ້ວ ${n} ຮູບ`,
+      failed: n => `ອ່ານບໍ່ໄດ້ ${n} ໄຟລ໌`,
+      overflow: n => `ຄົບ 12 ຮູບ ຂ້າມ ${n} ຮູບ`,
+      exportError: "ຝັງຮູບບໍ່ສຳເລັດ ກະລຸນາກວດຮູບ ແລ້ວລອງໃໝ່",
+      toastExported: "ສ້າງໄຟລ໌ .html ແລ້ວ ສົ່ງໃຫ້ເປີດໃນບຣາວເຊີໄດ້ເລີຍ",
       toastExporting: "ກຳລັງສ້າງໄຟລ໌ HTML5 ພ້ອມຮູບພາບທັງໝົດ...",
-      particles: { auto: "ອັດຕະໂນມັດ", snow: "ຫິມະຕົກ", gold: "ລະອອງທອງ", petals: "ກີບດອກໄມ້", sparkles: "ປະກາຍດາວ", none: "ປິດ" },
+      undo: "ຍົກເລີກ",
+      removed: "ເອົາຮູບອອກແລ້ວ",
+      confirmClear: "ລຶບຮູບ ແລະ ຄຳບັນຍາຍທັງໝົດໃນກາດນີ້ບໍ?",
+      defaultTo: "ຄົນພິເສດຂອງຂ້ອຍ",
+      defaultFrom: "ດ້ວຍຄວາມຮັກ",
+      samples: "ຮູບຕົວຢ່າງ",
+      manage: "ຈັດລຳດັບ ແລະ ໃສ່ຄຳບັນຍາຍ",
+      up: "ເລື່ອນຂຶ້ນ",
+      down: "ເລື່ອນລົງ",
+      remove: "ເອົາຮູບອອກ",
+      prev: "ກ່ອນໜ້າ",
+      next: "ຖັດໄປ",
+      pause: "ຢຸດຊົ່ວຄາວ",
+      resume: "ຫຼິ້ນຕໍ່",
+      zoomHint: "ແຕະຮູບເພື່ອເບິ່ງຮູບເຕັມ",
+      more: "ເລື່ອນລົງເບິ່ງທຸກຮູບ ↓",
+      close: "ປິດ",
+      browseThemes: "ເບິ່ງທັງ 20 ທີມ",
+      groups: { all: "ທັງໝົດ", love: "ຄູ່ຮັກ", festive: "ເທດສະການ", party: "ສະຫຼອງ", nature: "ທຳມະຊາດ" },
+      particles: {
+        auto: "ຕາມທີມ", none: "ປິດ", snow: "ເກັດຫິມະ", lights: "ແສງໄຟ", confetti: "ເຈ້ຍສີ", leaves: "ໃບໄມ້",
+        lanterns: "ໂຄມລອຍ", fireworks: "ດອກໄຟ", blossom: "ດອກຈຳປາ", petals: "ກີບດອກໄມ້", gold: "ລະອອງຄຳ", hearts: "ຫົວໃຈລອຍ",
+        stars: "ດາວຕົກ", roses: "ກີບກຸຫຼາບ", waves: "ຄື້ນທະເລ", aurora: "ແສງເໜືອ", ripples: "ຄື້ນນ້ຳ", sparkles: "ປະກາຍດາວ",
+        embers: "ສະເກັດໄຟ", diamonds: "ລາຍຕ່ຳ", bubbles: "ຟອງສະບູ", butterflies: "ຜີເສື້ອ",
+      },
       tracks: { jingle: "ກະດິ່ງຄຣິດສະມາດ", box: "ກ່ອງດົນຕີປີໃໝ່", piano: "ເປຍໂນອົບອຸ່ນ", off: "ປິດເພງ" },
       speeds: { fast: "ໄວ (3.2 ວິ)", normal: "ປົກກະຕິ (4.8 ວິ)", slow: "ຊ້າຊຶ້ງ (6.5 ວິ)" },
-      demoMemories: [
-        { src: "assets/demo-mountain.jpg", date: "ກ.ພ. 2026", caption: "ເຊົ້າໝອກບາງໆ ເໜືອຂຸນເຂົາວັງວຽງ" },
-        { src: "assets/demo-cafe.jpg", date: "ມີ.ນ. 2026", caption: "ກາເຟເຢັນແຄມຂອງຍາມບ່າຍທີ່ສະຫງົບ" },
-        { src: "assets/demo-toast.jpg", date: "ສ.ຫ. 2026", caption: "ຄາບເຂົ້າແລງ ແລະ ສຽງຫົວຂອງພວກເຮົາ" },
-        { src: "assets/demo-sparklers.jpg", date: "ທ.ວ. 2026", caption: "ຄືນຄຣິດສະມາດ ແລະ ປະກາຍໄຟສູ່ປີໃໝ່" },
-      ],
+      demos: {
+        together: ["2026", "ຮອຍຍິ້ມທີ່ເຮັດໃຫ້ວັນທຳມະດາພິເສດ"],
+        walk: ["2026", "ຍ່າງນຳກັນຈົນຕາເວັນລັບຟ້າ"],
+        mountain: ["ກ.ພ. 2026", "ເຊົ້າໝອກບາງໆ ເໜືອຂຸນເຂົາວັງວຽງ"],
+        cafe: ["ມີ.ນ. 2026", "ກາເຟເຢັນແຄມຂອງຍາມບ່າຍທີ່ສະຫງົບ"],
+        toast: ["ສ.ຫ. 2026", "ຄາບເຂົ້າແລງ ແລະ ສຽງຫົວຂອງພວກເຮົາ"],
+        sparklers: ["ທ.ວ. 2026", "ປະກາຍໄຟເຢັນສົ່ງທ້າຍປີ"],
+        tree: ["24 ທ.ວ. 2026", "ຄືນທີ່ເຮົາແຕ່ງຕົ້ນຄຣິດສະມາດ"],
+        gift: ["25 ທ.ວ. 2026", "ຂອງຂວັນຜູກໂບສີແດງ"],
+        countdown: ["1 ມ.ກ. 2027", "ດອກໄຟປີໃໝ່ເໜືອແມ່ນ້ຳຂອງ"],
+        cake: ["2026", "ຫຼັບຕາອະທິຖານກ່ອນເປົ່າທຽນ"],
+      },
     },
     en: {
       brandSub: "HTML5 Memory Story Board",
-      musicOff: "Music",
-      musicOn: "Playing",
-      createBtnShort: "Create Story",
-      tabEdit: "Photos & Story",
-      tabBoard: "Preview Board",
-      stepOccasion: "Occasion / Holiday",
-      stepGallery: "Pick Your Memories",
-      dropTitle: "Add photos from your gallery (multi-select)",
-      dropHint: "Up to 12 photos · Click or drag & drop",
+      musicOff: "Play music",
+      musicOn: "Mute",
+      tabEdit: "Edit card",
+      tabBoard: "View cover",
+      stepOccasion: "Choose an occasion",
+      stepGallery: "Add your photos",
+      dropTitle: "Choose photos",
+      dropHint: "Select or drop up to 12 photos",
       loadDemo: "Load Demo",
       clearPhotos: "Clear All",
-      stepTheme: "Backdrop Themes (9)",
-      stepMotion: "Motion, FX & Music",
+      stepTheme: "Choose a theme",
+      stepMotion: "Motion & music",
       labelAnim: "Slide Style (6 Distinct Modes)",
       labelParticle: "Ambient Overlay",
       labelMusic: "Soundtrack",
       labelSpeed: "Slide Pace",
-      stepStory: "Story Copy",
-      labelStoryTitle: "Story Headline",
+      stepStory: "Write your message",
+      labelStoryTitle: "Title",
       labelTo: "To",
       labelFrom: "From",
-      labelClosing: "Closing Note on Final Board",
-      stepCreate: "Create HTML5 Story Card",
-      createBtn: "Create & Play Full Story",
-      exportHtml: "Download Standalone HTML5 (.html)",
-      exportNote: "Embeds all photos, chosen theme, animations, particles, and soundtrack inside one offline-ready .html file.",
+      labelClosing: "Closing message",
+      stepCreate: "Play and save",
+      createBtn: "Play story",
+      exportHtml: "Save card",
+      exportNote: "Send the .html file. The recipient can download it and open it in a web browser, even offline.",
       cardTo: "For",
       cardFrom: "From",
-      playStoryNow: "Click Create to play the full animation",
-      stageHint: "Try switching Christmas themes, 3D Postcard flip, or falling snow, then click Create.",
+      stageHint: "Cover preview. Play the story to see every photo and your message.",
       captionPlaceholder: "Short caption...",
       datePlaceholder: "Month / Year",
       replayBtn: "Replay",
-      closeBtn: "Back to Editor",
-      toastNeedPhoto: "Please add at least 1 photo first.",
-      toastAdded: "Photos added to your memory story.",
-      toastExported: "Standalone HTML5 file downloaded!",
+      closeBtn: "Edit card",
+      toastNeedPhoto: "Choose at least one photo or load the samples.",
+      demoHint: "Choose up to 12 photos to replace these samples.",
+      confirmDemo: "Replace all your photos and captions with the samples?",
+      importing: "Preparing photos…",
+      added: n => `Added ${n}`,
+      failed: n => `Unreadable files: ${n}`,
+      overflow: n => `12-photo limit reached. Skipped ${n}`,
+      exportError: "Could not embed the images. Check the files and try again.",
+      toastExported: "Your .html is ready. Send the file to open in a web browser.",
       toastExporting: "Bundling your animated HTML5 file...",
-      particles: { auto: "Auto", snow: "Snow", gold: "Gold Dust", petals: "Petals", sparkles: "Sparkles", none: "Off" },
+      undo: "Undo",
+      removed: "Photos removed",
+      confirmClear: "Clear all photos and captions in this card?",
+      defaultTo: "Someone special",
+      defaultFrom: "With love",
+      samples: "Samples",
+      manage: "Arrange & caption",
+      up: "Move up",
+      down: "Move down",
+      remove: "Remove photo",
+      prev: "Previous",
+      next: "Next",
+      pause: "Pause",
+      resume: "Resume",
+      zoomHint: "Tap a photo to enlarge it",
+      more: "Scroll for more photos ↓",
+      close: "Close",
+      browseThemes: "All 20 themes",
+      groups: { all: "All", love: "Couples", festive: "Festivals", party: "Party", nature: "Nature" },
+      particles: {
+        auto: "Auto", none: "Off", snow: "Snow", lights: "Fairy lights", confetti: "Confetti", leaves: "Leaves",
+        lanterns: "Sky lanterns", fireworks: "Fireworks", blossom: "Plumeria", petals: "Petals", gold: "Gold dust", hearts: "Hearts",
+        stars: "Meteors", roses: "Rose petals", waves: "Waves", aurora: "Aurora", ripples: "Ripples", sparkles: "Sparkles",
+        embers: "Embers", diamonds: "Woven diamonds", bubbles: "Bubbles", butterflies: "Butterflies",
+      },
       tracks: { jingle: "Christmas Bells", box: "New Year Box", piano: "Warm Piano", off: "Muted" },
       speeds: { fast: "Fast (3.2s)", normal: "Normal (4.8s)", slow: "Relaxed (6.5s)" },
-      demoMemories: [
-        { src: "assets/demo-mountain.jpg", date: "Feb 2026", caption: "Golden sunrise above misty Laos mountains" },
-        { src: "assets/demo-cafe.jpg", date: "Mar 2026", caption: "Quiet iced coffees by the river at dusk" },
-        { src: "assets/demo-toast.jpg", date: "Aug 2026", caption: "Warm rooftop dinners and endless laughter" },
-        { src: "assets/demo-sparklers.jpg", date: "Dec 2026", caption: "Christmas lights and wishes into 2027" },
-      ],
+      demos: {
+        together: ["2026", "Your smile on an ordinary day"],
+        walk: ["2026", "Side by side until sunset"],
+        mountain: ["Feb 2026", "Golden sunrise above misty Laos mountains"],
+        cafe: ["Mar 2026", "Quiet iced coffees by the river at dusk"],
+        toast: ["Aug 2026", "Warm rooftop dinners and endless laughter"],
+        sparklers: ["Dec 2026", "Sparklers to see out the year"],
+        tree: ["24 Dec 2026", "The night we trimmed the tree"],
+        gift: ["25 Dec 2026", "The gift with the red bow"],
+        countdown: ["1 Jan 2027", "Midnight fireworks over the Mekong"],
+        cake: ["2026", "A wish before blowing out the candles"],
+      },
     },
   };
 
   // -------------------------------------------------------------------------
   // 2. Occasions (auto-configures matching theme, animation, FX, music!)
   // -------------------------------------------------------------------------
+  const DEMO_FILES = {
+    together: "assets/demo-together.webp",
+    walk: "assets/demo-river-walk.webp",
+    mountain: "assets/demo-mountain.jpg",
+    cafe: "assets/demo-cafe.jpg",
+    toast: "assets/demo-toast.jpg",
+    sparklers: "assets/demo-sparklers.jpg",
+    tree: "assets/demo-christmas-tree.webp",
+    gift: "assets/demo-ribbon-gift.webp",
+    countdown: "assets/demo-mekong-countdown.webp",
+    cake: "assets/demo-birthday-cake.webp",
+  };
+
+  function demoMemories(occasion, lang) {
+    const { demos } = OCCASIONS.find(o => o.id === occasion);
+    return demos.map(key => {
+      const [date, caption] = I18N[lang].demos[key];
+      return { demoKey: key, src: DEMO_FILES[key], date, caption };
+    });
+  }
+
   const OCCASIONS = [
     {
       id: "xmas",
+      demos: ["tree", "gift", "toast", "sparklers"],
       tag: "DEC 2026 · XMAS",
       theme: "christmas-snow",
-      anim: "snowglobe",
-      particle: "snow",
       track: "jingle",
       names: { th: "คริสต์มาส 2026", lo: "ຄຣິດສະມາດ 2026", en: "Merry Christmas" },
       sub: { th: "หิมะ & กระดิ่งอบอุ่น", lo: "ຫິມະ & ກະດິ່ງອົບອຸ່ນ", en: "Snow & holiday bells" },
@@ -186,10 +308,9 @@
     },
     {
       id: "newyear",
+      demos: ["mountain", "cafe", "toast", "countdown"],
       tag: "2026 → 2027",
       theme: "vientiane-dusk",
-      anim: "cinema",
-      particle: "sparkles",
       track: "box",
       names: { th: "ปีใหม่ 2027", lo: "ປີໃໝ່ 2027", en: "New Year 2027" },
       sub: { th: "สรุปความทรงจำข้ามปี", lo: "ສະຫຼຸບຄວາມຊົງຈຳຂ້າມປີ", en: "Year-in-review story" },
@@ -202,12 +323,11 @@
     },
     {
       id: "celebrate",
+      demos: ["cake", "gift", "cafe", "toast"],
       tag: "SPECIAL DAY",
       theme: "confetti",
-      anim: "polaroid",
-      particle: "gold",
       track: "piano",
-      names: { th: "วันเกิด / ครบรอบ", lo: "ວັນເກີດ / ຄົບຮອບ", en: "Birthday / Love" },
+      names: { th: "วันเกิด", lo: "ວັນເກີດ", en: "Birthday" },
       sub: { th: "ริบบิ้น & โพลารอยด์", lo: "ຣິບບິ້ນ & ໂພລາຣອຍ", en: "Ribbons & Polaroids" },
       title: { th: "แด่วันพิเศษของเรา", lo: "ແດ່ວັນພິເສດຂອງພວກເຮົາ", en: "Celebrating Your Special Day" },
       closing: {
@@ -218,10 +338,9 @@
     },
     {
       id: "travel",
+      demos: ["mountain", "cafe", "toast", "sparklers"],
       tag: "TRAVEL LOG",
       theme: "vintage-kraft",
-      anim: "postcards",
-      particle: "gold",
       track: "piano",
       names: { th: "บันทึกการเดินทาง", lo: "ບັນທຶກການເດີນທາງ", en: "Travel Journal" },
       sub: { th: "โปสการ์ด & ฟิล์มย้อนยุค", lo: "ໂປສກາດ & ຟິລ໌ມຍ້ອນຍຸກ", en: "Postcards & kraft" },
@@ -232,23 +351,49 @@
         en: "Every mile felt brighter together. Ready for all the new journeys waiting in 2027.",
       },
     },
+    {
+      id: "love",
+      demos: ["together", "cafe", "gift", "walk"],
+      tag: "LOVE STORY",
+      theme: "love-letter",
+      track: "piano",
+      names: { th: "คู่รัก / วันครบรอบ", lo: "ຄູ່ຮັກ / ວັນຄົບຮອບ", en: "Love & anniversaries" },
+      sub: { th: "4 ธีมสำหรับเราสองคน", lo: "4 ທີມສຳລັບເຮົາສອງຄົນ", en: "Four themes for two" },
+      title: { th: "วันธรรมดาที่มีเธอ", lo: "ວັນທຳມະດາທີ່ມີເຈົ້າ", en: "Ordinary days with you" },
+      closing: {
+        th: "ชอบตั้งแต่กาแฟแก้วแรกที่เราดื่มด้วยกัน จนถึงตอนเดินกลับบ้าน ขอให้เรายังได้จับมือกันแบบนี้ไปอีกนาน ๆ นะ",
+        lo: "ຈາກກາເຟຈອກທຳອິດທີ່ເຮົາດື່ມນຳກັນ ຈົນເຖິງຕອນຍ່າງກັບບ້ານ ຂໍໃຫ້ເຮົາໄດ້ຈັບມືກັນແບບນີ້ໄປອີກດົນໆ",
+        en: "From our first cup of coffee to the walk home, my favorite moments are the ones I spend holding your hand. Here’s to many more."
+      },
+    },
   ];
 
   // -------------------------------------------------------------------------
-  // 3. 9 Unique Bespoke Themes (incl. 2 distinct Christmas themes!)
+  // 3. Theme artwork and default effects
   // -------------------------------------------------------------------------
   const XMAS_HOLLY_SVG = `<svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M-8 10 C32 22 62 46 86 84" stroke="#4a6b48" stroke-width="4" stroke-linecap="round"/><path d="M10 2 C48 4 86 18 118 42" stroke="#365938" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="44" cy="24" rx="22" ry="9" transform="rotate(24 44 24)" fill="#2d5a3b"/><ellipse cx="66" cy="48" rx="18" ry="8" transform="rotate(42 66 48)" fill="#1f472d"/><ellipse cx="26" cy="52" rx="17" ry="7" transform="rotate(-14 26 52)" fill="#3b6e45"/><ellipse cx="82" cy="18" rx="18" ry="7" transform="rotate(-8 82 18)" fill="#2e5c3b"/><circle cx="38" cy="34" r="6" fill="#b82e2e"/><circle cx="49" cy="38" r="5.5" fill="#d13b3b"/><circle cx="42" cy="46" r="5" fill="#9c2424"/><circle cx="36" cy="32" r="1.6" fill="#ffcfcf"/><circle cx="47" cy="36" r="1.4" fill="#ffcfcf"/></svg>`;
 
   const THEMES = [
-    { id: "christmas-snow", img: "assets/tpl-christmas-snow.jpg", badge: "XMAS", particle: "snow", names: { th: "หิมะคริสต์มาส", lo: "ຫິມະຄຣິດສະມາດ", en: "Xmas Snow" } },
-    { id: "christmas-pine", img: "assets/tpl-emerald-silk.jpg", badge: "XMAS", particle: "snow", decor: "xmas", names: { th: "สนคริสต์มาส", lo: "ສົນຄຣິດສະມາດ", en: "Nordic Pine" } },
-    { id: "confetti", img: "assets/tpl-confetti.jpg", particle: "sparkles", names: { th: "ริบบิ้นฉลอง", lo: "ຣິບບິ້ນສະຫຼອງ", en: "Celebration" } },
-    { id: "vintage-kraft", img: "assets/tpl-vintage-kraft.jpg", particle: "gold", names: { th: "กระดาษคราฟต์", lo: "ກະດາດຄຣາຟຕ໌", en: "Vintage Kraft" } },
-    { id: "vientiane-dusk", img: "assets/tpl-lantern.jpg", particle: "gold", names: { th: "โคมเวียงจันทน์", lo: "ໂຄມວຽງຈັນ", en: "Vientiane" } },
-    { id: "midnight-film", img: "assets/tpl-midnight-fireworks.jpg", particle: "sparkles", names: { th: "พลุสีทอง", lo: "ພຸສີທອງ", en: "Midnight Gala" } },
-    { id: "dokchampa", img: "assets/tpl-dokchampa.jpg", particle: "petals", names: { th: "ดอกจำปา", lo: "ດອກຈຳປາ", en: "Dok Champa" } },
-    { id: "blush-diary", img: "assets/tpl-peach-blossom.jpg", particle: "petals", names: { th: "ไดอารี่กลีบพีช", lo: "ໄດອາຣີກີບດອກ", en: "Blush Diary" } },
-    { id: "warm-linen", img: "assets/tpl-linen.jpg", particle: "gold", names: { th: "ลินินแสงเช้า", lo: "ລິນິນແສງເຊົ້າ", en: "Warm Linen" } },
+    { id: "christmas-snow", img: "assets/tpl-christmas-snow.jpg", portrait: "assets/tpl-christmas-snow-portrait.webp", badge: "XMAS", group: "festive", particle: "snow", layout: "fan", motion: "snowglobe", ms: 4800, names: { th: "หิมะคริสต์มาส", lo: "ຫິມະຄຣິດສະມາດ", en: "Xmas Snow" } },
+    { id: "christmas-pine", img: "assets/tpl-emerald-silk.jpg", badge: "XMAS", group: "festive", particle: "lights", layout: "letter", motion: "polaroid", ms: 5100, decor: "xmas", names: { th: "สนคริสต์มาส", lo: "ສົນຄຣິດສະມາດ", en: "Nordic Pine" } },
+    { id: "confetti", img: "assets/tpl-confetti.jpg", group: "party", particle: "confetti", layout: "fan", motion: "polaroid", ms: 3800, names: { th: "ริบบิ้นฉลอง", lo: "ຣິບບິ້ນສະຫຼອງ", en: "Celebration" } },
+    { id: "vintage-kraft", img: "assets/tpl-vintage-kraft.jpg", group: "nature", particle: "leaves", layout: "letter", motion: "filmreel", ms: 4600, names: { th: "กระดาษคราฟต์", lo: "ກະດາດຄຣາຟຕ໌", en: "Vintage Kraft" } },
+    { id: "vientiane-dusk", img: "assets/tpl-lantern-landscape.webp", portrait: "assets/tpl-lantern.jpg", group: "festive", particle: "lanterns", layout: "wide", motion: "cinema", ms: 5200, names: { th: "โคมเวียงจันทน์", lo: "ໂຄມວຽງຈັນ", en: "Vientiane" } },
+    { id: "midnight-film", img: "assets/tpl-midnight-fireworks.jpg", group: "party", particle: "fireworks", layout: "wide", motion: "filmreel", ms: 4000, names: { th: "พลุสีทอง", lo: "ພຸສີທອງ", en: "Midnight Gala" } },
+    { id: "dokchampa", img: "assets/tpl-dokchampa.jpg", group: "nature", particle: "blossom", layout: "cameo", motion: "postcards", ms: 5400, names: { th: "ดอกจำปา", lo: "ດອກຈຳປາ", en: "Dok Champa" } },
+    { id: "blush-diary", img: "assets/tpl-peach-blossom.jpg", group: "nature", particle: "petals", layout: "album", motion: "polaroid", ms: 4900, names: { th: "ไดอารี่กลีบพีช", lo: "ໄດອາຣີກີບດອກ", en: "Blush Diary" } },
+    { id: "warm-linen", img: "assets/tpl-linen.jpg", group: "nature", particle: "gold", layout: "album", motion: "editorial", ms: 5600, names: { th: "ลินินแสงเช้า", lo: "ລິນິນແສງເຊົ້າ", en: "Warm Linen" } },
+    { id: "love-letter", img: "assets/tpl-love-letter.webp", group: "love", particle: "hearts", layout: "letter", motion: "postcards", ms: 5500, names: { th: "จดหมายรัก", lo: "ຈົດໝາຍຮັກ", en: "Love Letter" } },
+    { id: "starlit-pair", img: "assets/tpl-starlit-pair.webp", group: "love", particle: "stars", layout: "cameo", motion: "snowglobe", ms: 5800, names: { th: "หงส์คู่ใต้ดาว", lo: "ຫົງຄູ່ໃຕ້ດາວ", en: "Starlit Swans" } },
+    { id: "rose-atelier", img: "assets/tpl-rose-atelier.webp", group: "love", particle: "roses", layout: "album", motion: "editorial", ms: 5300, names: { th: "สวนกุหลาบ", lo: "ສວນກຸຫຼາບ", en: "Rose Garden" } },
+    { id: "seaside-vow", img: "assets/tpl-seaside-vow.webp", group: "love", particle: "waves", layout: "wide", motion: "cinema", ms: 5700, names: { th: "สัญญาริมทะเล", lo: "ສັນຍາລິມທະເລ", en: "Seaside Vow" } },
+    { id: "aurora", img: "assets/tpl-aurora.webp", group: "festive", particle: "aurora", layout: "wide", motion: "snowglobe", ms: 5900, names: { th: "คืนแสงเหนือ", lo: "ຄືນແສງເໜືອ", en: "Northern Lights" } },
+    { id: "koi", img: "assets/tpl-koi.webp", group: "nature", particle: "ripples", layout: "cameo", motion: "polaroid", ms: 5200, names: { th: "บ่อปลาคาร์ป", lo: "ໜອງປາຄາບ", en: "Koi Pond" } },
+    { id: "marquee", img: "assets/tpl-marquee.webp", group: "party", particle: "sparkles", layout: "album", motion: "filmreel", ms: 4400, names: { th: "ราตรีอาร์ตเดโค", lo: "ຄ່ຳຄືນອາດເດໂກ", en: "Deco Gala" } },
+    { id: "lucky", img: "assets/tpl-lucky.webp", group: "festive", particle: "embers", layout: "fan", motion: "postcards", ms: 4200, names: { th: "โคมมงคล", lo: "ໂຄມມົງຄຸນ", en: "Lucky Lanterns" } },
+    { id: "sinh", img: "assets/tpl-sinh.webp", group: "festive", particle: "diamonds", layout: "letter", motion: "editorial", ms: 5100, names: { th: "ไหมลาว", lo: "ຜ້າໄໝລາວ", en: "Lao Silk" } },
+    { id: "balloon-party", img: "assets/tpl-balloon-party.webp", group: "party", particle: "bubbles", layout: "cameo", motion: "polaroid", ms: 3600, names: { th: "ลูกโป่งกระดาษ", lo: "ປູມເປົ້າເຈ້ຍ", en: "Paper Party" } },
+    { id: "lemon-coast", img: "assets/tpl-lemon-coast.webp", group: "nature", particle: "butterflies", layout: "album", motion: "postcards", ms: 4500, names: { th: "ซัมเมอร์เลมอน", lo: "ໝາກນາວລະດູຮ້ອນ", en: "Lemon Coast" } },
   ];
 
   // -------------------------------------------------------------------------
@@ -270,22 +415,23 @@
     lang: "th",
     occasion: "xmas",
     theme: "christmas-snow",
-    anim: "snowglobe",
+    group: "all",
+    anim: "auto",
     particle: "auto",
     track: "jingle",
-    speed: "normal",
+    speed: "auto",
     title: OCCASIONS[0].title.th,
     to: "คนพิเศษของฉัน",
     from: "ด้วยความรัก",
     closing: OCCASIONS[0].closing.th,
-    memories: I18N.th.demoMemories.map((m, i) => ({ id: `demo-${i}`, ...m, isDemo: true })),
+    memories: demoMemories("xmas", "th"),
+    importing: false,
     slideIndex: 0,
     paused: false,
     progress: 0,
     timerId: null,
   };
 
-  const SPEED_MS = { fast: 3200, normal: 4800, slow: 6500 };
   const $ = (id) => document.getElementById(id);
 
   const el = {
@@ -300,6 +446,7 @@
     particleChips: $("particleChips"),
     galleryDropzone: $("galleryDropzone"),
     galleryInput: $("galleryInput"),
+    galleryHint: $("galleryHint"),
     loadDemoBtn: $("loadDemoBtn"),
     clearPhotosBtn: $("clearPhotosBtn"),
     photoCountPill: $("photoCountPill"),
@@ -343,268 +490,97 @@
   };
 
   // -------------------------------------------------------------------------
-  // 6. 3 Distinct Web Audio Soundtracks (incl. Christmas Bells!)
-  // -------------------------------------------------------------------------
-  const Music = (() => {
-    let ctx = null, playing = false, timer = null, step = 0;
+  // Playback is shared with downloaded cards. Snapshot clean markup before edits.
+  const playerTemplate = el.storyPlayer.cloneNode(true);
+  playerTemplate.querySelector("#playerBgImg").removeAttribute("src");
+  const lightboxTemplate = el.lightbox.cloneNode(true);
+  const player = mountPlayer(state, I18N, escapeHtml);
+  const Music = player.Music;
 
-    const TRACKS = {
-      jingle: {
-        tempo: 420,
-        wave: "triangle",
-        gain: 0.048,
-        // Warm delicate music-box Jingle Bells motif
-        notes: [
-          659.25, 659.25, 659.25, 0, 659.25, 659.25, 659.25, 0,
-          659.25, 783.99, 523.25, 587.33, 659.25, 0, 0, 0,
-          698.46, 698.46, 698.46, 698.46, 698.46, 659.25, 659.25, 659.25,
-          659.25, 587.33, 587.33, 659.25, 587.33, 0, 783.99, 0,
-        ],
-      },
-      box: {
-        tempo: 660,
-        wave: "sine",
-        gain: 0.052,
-        notes: [
-          261.63, 329.63, 392.0, 523.25, 493.88, 392.0, 329.63, 392.0,
-          440.0, 523.25, 392.0, 329.63, 293.66, 329.63, 392.0, 261.63,
-          392.0, 523.25, 659.25, 587.33, 523.25, 440.0, 392.0, 329.63,
-          293.66, 329.63, 392.0, 440.0, 392.0, 329.63, 261.63, 0,
-        ],
-      },
-      piano: {
-        tempo: 880,
-        wave: "sine",
-        gain: 0.05,
-        notes: [
-          261.63, 392.0, 493.88, 392.0, 220.0, 329.63, 440.0, 329.63,
-          174.61, 261.63, 349.23, 261.63, 196.0, 293.66, 392.0, 293.66,
-        ],
-      },
-    };
-
-    function ensure() {
-      if (!ctx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return null;
-        ctx = new AC();
-      }
-      if (ctx.state === "suspended") ctx.resume().catch(() => {});
-      return ctx;
-    }
-
-    function playNote(freq, cfg) {
-      if (!freq || !ctx) return;
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = cfg.wave;
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(cfg.gain, now + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 1.4);
-    }
-
-    function syncUI() {
-      const t = I18N[state.lang];
-      [el.musicBtn, el.playerMusicBtn].forEach((b) => {
-        if (!b) return;
-        b.setAttribute("aria-pressed", String(playing));
-        const lbl = b.querySelector(".btn-label");
-        if (lbl) lbl.textContent = playing ? t.musicOn : t.musicOff;
-      });
-    }
-
-    function stop() {
-      playing = false;
-      clearInterval(timer);
-      timer = null;
-      syncUI();
-    }
-
-    function start() {
-      if (state.track === "off") return;
-      if (!ensure()) return;
-      stop();
-      playing = true;
-      const cfg = TRACKS[state.track] || TRACKS.jingle;
-      step = 0;
-      playNote(cfg.notes[step % cfg.notes.length], cfg);
-      step++;
-      timer = setInterval(() => {
-        if (!playing) return;
-        const c = TRACKS[state.track];
-        if (!c) { stop(); return; }
-        playNote(c.notes[step % c.notes.length], c);
-        step++;
-      }, cfg.tempo);
-      syncUI();
-    }
-
-    function toggle() {
-      if (playing) stop();
-      else {
-        if (state.track === "off") { state.track = "jingle"; el.musicSelect.value = "jingle"; }
-        start();
-      }
-    }
-
-    function restartIfPlaying() {
-      if (state.track === "off") stop();
-      else if (playing) start();
-    }
-
-    return { toggle, syncUI, restartIfPlaying };
-  })();
-
-  // -------------------------------------------------------------------------
-  // 7. Rich Ambient Particle Canvas (Snow, Petals, Gold Dust, Sparkles!)
-  // -------------------------------------------------------------------------
   function activeParticleMode() {
     if (state.particle !== "auto") return state.particle;
     const th = THEMES.find((x) => x.id === state.theme);
     return th?.particle || "gold";
   }
 
-  (() => {
-    const canvas = el.ambientCanvas;
-    const ctx = canvas.getContext("2d");
-    let w = 0, h = 0;
-    const items = [];
-
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-      if (!items.length) {
-        for (let i = 0; i < 60; i++) {
-          items.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: Math.random() * 3.4 + 1.2,
-            vx: (Math.random() - 0.5) * 0.6,
-            vy: 0.4 + Math.random() * 1.1,
-            phase: Math.random() * Math.PI * 2,
-            rot: Math.random() * Math.PI,
-            vr: (Math.random() - 0.5) * 0.03,
-          });
-        }
-      }
-    }
-
-    function tick() {
-      if (!el.storyPlayer.classList.contains("hidden")) {
-        ctx.clearRect(0, 0, w, h);
-        const mode = activeParticleMode();
-        if (mode !== "none") {
-          const isDark = ["christmas-pine", "vientiane-dusk", "midnight-film"].includes(state.theme);
-          items.forEach((p, idx) => {
-            p.phase += 0.025;
-            p.rot += p.vr;
-            if (mode === "snow") {
-              p.y += p.vy * 0.85;
-              p.x += Math.sin(p.phase) * 0.55;
-              if (p.y > h + 12) { p.y = -12; p.x = Math.random() * w; }
-              ctx.fillStyle = isDark ? "rgba(255,255,255,0.78)" : "rgba(255,255,255,0.92)";
-              ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-            } else if (mode === "petals") {
-              if (idx > 34) return;
-              p.y += p.vy * 0.72;
-              p.x += Math.sin(p.phase) * 0.9 + 0.25;
-              if (p.y > h + 14) { p.y = -14; p.x = Math.random() * w; }
-              ctx.save();
-              ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-              ctx.fillStyle = idx % 2 === 0 ? "rgba(232,162,174,0.68)" : "rgba(250,235,230,0.82)";
-              ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.9, p.r * 0.95, 0, 0, Math.PI * 2); ctx.fill();
-              ctx.restore();
-            } else if (mode === "sparkles") {
-              if (idx > 42) return;
-              p.y -= p.vy * 0.28;
-              if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-              const alpha = 0.28 + Math.abs(Math.sin(p.phase)) * 0.65;
-              ctx.save();
-              ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-              ctx.fillStyle = isDark ? `rgba(255,228,158,${alpha.toFixed(2)})` : `rgba(186,138,62,${(alpha * 0.7).toFixed(2)})`;
-              const s = p.r * 1.8;
-              ctx.beginPath();
-              ctx.moveTo(0, -s); ctx.lineTo(s * 0.28, -s * 0.28); ctx.lineTo(s, 0);
-              ctx.lineTo(s * 0.28, s * 0.28); ctx.lineTo(0, s); ctx.lineTo(-s * 0.28, s * 0.28);
-              ctx.lineTo(-s, 0); ctx.lineTo(-s * 0.28, -s * 0.28); ctx.closePath(); ctx.fill();
-              ctx.restore();
-            } else {
-              // gold dust
-              if (idx > 36) return;
-              p.y -= p.vy * 0.35;
-              p.x += Math.sin(p.phase) * 0.25;
-              if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-              const alpha = (isDark ? 0.32 : 0.18) + Math.sin(p.phase) * 0.12;
-              ctx.fillStyle = isDark ? `rgba(255,224,158,${alpha.toFixed(2)})` : `rgba(176,130,68,${alpha.toFixed(2)})`;
-              ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.72, 0, Math.PI * 2); ctx.fill();
-            }
-          });
-        }
-      }
-      requestAnimationFrame(tick);
-    }
-
-    window.addEventListener("resize", resize);
-    resize();
-    requestAnimationFrame(tick);
-  })();
 
   // -------------------------------------------------------------------------
   // 8. Helpers
   // -------------------------------------------------------------------------
   let toastTimer = null;
   function showToast(msg, ms = 2800) {
-    el.toast.textContent = msg;
+    $("toastMessage").textContent = msg;
+    $("undoButton").hidden = true;
+    $("undoButton").onclick = null;
     el.toast.classList.remove("hidden");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.toast.classList.add("hidden"), ms);
   }
+  function removePhotos(index) {
+    const previous = state.memories.slice();
+    if (index == null) state.memories = [];
+    else state.memories.splice(index, 1);
+    renderMemoryList();
+    renderPreviewBoard();
+    showToast(I18N[state.lang].removed, 6000);
+    $("undoButton").hidden = false;
+    $("undoButton").onclick = () => {
+      state.memories = previous;
+      el.toast.classList.add("hidden");
+      renderMemoryList();
+      renderPreviewBoard();
+    };
+  }
+
+  const edited = new Set();
+  function syncStoryFields(occ) {
+    const t = I18N[state.lang];
+    for (const [key, input, value] of [
+      ["title", el.inputStoryTitle, occ.title[state.lang]],
+      ["closing", el.inputClosing, occ.closing[state.lang]],
+      ["to", el.inputTo, t.defaultTo],
+      ["from", el.inputFrom, t.defaultFrom],
+    ]) {
+      if (!edited.has(key)) input.value = state[key] = value;
+    }
+  }
+
   function escapeHtml(s) {
     return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
-  function compressFile(file, maxDim = 1080, quality = 0.84) {
-    return new Promise((resolve, reject) => {
-      const r = new FileReader();
-      r.onerror = reject;
-      r.onload = () => {
-        const img = new Image();
-        img.onerror = reject;
-        img.onload = () => {
-          const sc = Math.min(1, maxDim / Math.max(img.width, img.height));
-          const c = document.createElement("canvas");
-          c.width = Math.max(1, Math.round(img.width * sc));
-          c.height = Math.max(1, Math.round(img.height * sc));
-          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-          resolve(c.toDataURL("image/jpeg", quality));
-        };
-        img.src = r.result;
-      };
-      r.readAsDataURL(file);
-    });
+  async function resizeImage(url, maxDim, quality) {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    if (!img.naturalWidth || !img.naturalHeight) throw new Error("Invalid image");
+    const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    const data = canvas.toDataURL("image/jpeg", quality);
+    if (!data.startsWith("data:image/")) throw new Error("Image encoding failed");
+    return data;
   }
-  async function urlToDataUrl(url, maxDim = 1080, quality = 0.78) {
-    if (url.startsWith("data:")) return url;
-    try {
-      const img = await new Promise((res, rej) => {
-        const i = new Image();
-        i.crossOrigin = "anonymous";
-        i.onload = () => res(i);
-        i.onerror = rej;
-        i.src = url;
+
+  // Browsers block reading file:// images through canvas. Only the local
+  // editor needs this bundle, and only when it actually exports a card.
+  let localImages;
+  async function urlToDataUrl(url, maxDim, quality) {
+    if (url.startsWith("data:image/")) return url;
+    if (location.protocol !== "file:") return resizeImage(url, maxDim, quality);
+    if (!localImages) {
+      localImages = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "assets/offline-images.js";
+        script.onload = () => resolve(window.SUKSAN_OFFLINE_IMAGES);
+        script.onerror = () => { localImages = null; reject(new Error("Missing image bundle")); };
+        document.head.appendChild(script);
       });
-      const sc = Math.min(1, maxDim / Math.max(img.width, img.height));
-      const c = document.createElement("canvas");
-      c.width = Math.max(1, Math.round(img.width * sc));
-      c.height = Math.max(1, Math.round(img.height * sc));
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      return c.toDataURL("image/jpeg", quality);
-    } catch { return url; }
+    }
+    const data = (await localImages)[url];
+    if (!data?.startsWith("data:image/")) throw new Error("Missing image: " + url);
+    return data;
   }
 
   function renderDecor(target) {
@@ -617,19 +593,58 @@
     }
   }
 
+  const showingDemo = () => Boolean(state.memories[0]?.demoKey);
+
   async function handleFiles(fileList) {
-    const files = Array.from(fileList || []).filter((f) => f.type.startsWith("image/"));
+    const files = Array.from(fileList || []);
     if (!files.length) return;
-    const chosen = files.slice(0, MAX_PHOTOS - state.memories.length);
-    for (const file of chosen) {
-      try {
-        const src = await compressFile(file, 1080, 0.84);
-        state.memories.push({ id: `m-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, src, date: "2026", caption: "", isDemo: false });
-      } catch {}
+    if (state.importing) { showToast(I18N[state.lang].importing); return; }
+    state.importing = true;
+    el.toast.classList.add("hidden");
+    el.memoryList.inert = true;
+    el.galleryDropzone.setAttribute("aria-busy", "true");
+    el.galleryHint.textContent = I18N[state.lang].importing;
+    el.loadDemoBtn.disabled = el.clearPhotosBtn.disabled = true;
+    const added = [];
+    let failed = 0, skipped = 0;
+    const available = showingDemo() ? MAX_PHOTOS : MAX_PHOTOS - state.memories.length;
+    try {
+      for (const file of files) {
+        if (file.type && !file.type.startsWith("image/")) { failed++; continue; }
+        if (added.length >= available) { skipped++; continue; }
+        const url = URL.createObjectURL(file);
+        try {
+          const src = await resizeImage(url, 1080, 0.84);
+          added.push({ src, date: "2026", caption: "" });
+        } catch {
+          failed++;
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      }
+      // Keep the samples if the entire batch fails. Never mix them with real photos.
+      if (added.length) {
+        if (showingDemo()) {
+          if (edited.has("samples") && !window.confirm(I18N[state.lang].demoHint + " — " + I18N[state.lang].confirmClear)) return;
+          state.memories = [];
+          edited.delete("samples");
+        }
+        state.memories.push(...added);
+        $("galleryDetails").open = true;
+      }
+    } finally {
+      state.importing = false;
+      el.memoryList.inert = false;
+      el.galleryDropzone.removeAttribute("aria-busy");
+      el.loadDemoBtn.disabled = el.clearPhotosBtn.disabled = false;
+      renderMemoryList();
+      renderPreviewBoard();
     }
-    renderMemoryList();
-    renderPreviewBoard();
-    showToast(I18N[state.lang].toastAdded);
+    const t = I18N[state.lang];
+    const summary = [t.added(added.length)];
+    if (failed) summary.push(t.failed(failed));
+    if (skipped) summary.push(t.overflow(skipped));
+    showToast(summary.join(" · "), failed || skipped ? 5500 : 2800);
   }
 
   // -------------------------------------------------------------------------
@@ -641,17 +656,18 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `occasion-card${state.occasion === occ.id ? " active" : ""}`;
+      btn.dataset.occasion = occ.id;
+      btn.setAttribute("aria-pressed", String(occ.id === state.occasion));
       btn.innerHTML = `<strong>${escapeHtml(occ.names[state.lang])}</strong><span>${escapeHtml(occ.sub[state.lang])}</span>`;
       btn.addEventListener("click", () => {
+        if (occ.id === state.occasion) return;
+        el.toast.classList.add("hidden");
+        if (showingDemo() && !edited.has("samples")) state.memories = demoMemories(occ.id, state.lang);
         state.occasion = occ.id;
         state.theme = occ.theme;
-        state.anim = occ.anim;
-        state.particle = occ.particle;
-        state.track = occ.track;
-        state.title = occ.title[state.lang];
-        state.closing = occ.closing[state.lang];
-        el.inputStoryTitle.value = state.title;
-        el.inputClosing.value = state.closing;
+        state.group = occ.id === "love" ? "love" : "all";
+        if (!edited.has("track")) state.track = occ.track;
+        syncStoryFields(occ);
         el.musicSelect.value = state.track;
         Music.restartIfPlaying();
         syncThemeClass();
@@ -661,42 +677,113 @@
     });
   }
 
+  const portraitScreen = window.matchMedia("(orientation: portrait)");
   function syncThemeClass() {
     const th = THEMES.find((x) => x.id === state.theme) || THEMES[0];
     el.body.className = el.body.className.split(" ").filter((c) => !c.startsWith("theme-")).concat(`theme-${th.id}`).join(" ");
-    el.previewBgImg.src = th.img;
-    el.playerBgImg.src = th.img;
+    el.body.dataset.layout = th.layout;
+    el.previewBgImg.src = portraitScreen.matches && th.portrait ? th.portrait : th.img;
+    el.playerBgImg.src = portraitScreen.matches && th.portrait ? th.portrait : th.img;
     renderDecor(el.previewDecor);
     renderDecor(el.playerDecor);
   }
 
+  const recommended = {
+    xmas: ["christmas-snow", "christmas-pine", "aurora", "marquee"],
+    newyear: ["vientiane-dusk", "midnight-film", "lucky", "sinh"],
+    celebrate: ["confetti", "balloon-party", "marquee", "blush-diary"],
+    travel: ["vintage-kraft", "lemon-coast", "koi", "dokchampa"],
+    love: ["love-letter", "starlit-pair", "rose-atelier", "seaside-vow"],
+  };
+
+  function chooseTheme(theme) {
+    state.theme = theme.id;
+    if (state.group !== "all") state.group = theme.group;
+    syncThemeClass();
+    renderThemes();
+    renderPreviewBoard();
+    renderAnims();
+    renderSelects();
+    renderParticleChips();
+  }
+
   function renderThemes() {
-    el.themeGrid.innerHTML = "";
-    THEMES.forEach((th) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `theme-card${state.theme === th.id ? " active" : ""}`;
-      btn.innerHTML = `
-        <div class="theme-thumb">
-          <img src="${th.img}" alt="${escapeHtml(th.names[state.lang])}" loading="lazy" />
-          ${th.badge ? `<span class="theme-tag">${th.badge}</span>` : ""}
-        </div>
-        <span class="t-name">${escapeHtml(th.names[state.lang])}</span>
-      `;
-      btn.addEventListener("click", () => {
-        state.theme = th.id;
-        syncThemeClass();
+    const t = I18N[state.lang];
+    const current = THEMES.find(th => th.id === state.theme);
+    $("selectedTheme").textContent = current.names[state.lang];
+    $("themeGroups").replaceChildren();
+    for (const [id, label] of Object.entries(t.groups)) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.group = id;
+      button.className = "chip" + (id === state.group ? " active" : "");
+      button.setAttribute("aria-pressed", String(id === state.group));
+      button.textContent = label;
+      button.onclick = () => {
+        state.group = id;
         renderThemes();
-      });
-      el.themeGrid.appendChild(btn);
-    });
+        $("themeGroups").querySelector(".active").focus({ preventScroll: true });
+      };
+      $("themeGroups").appendChild(button);
+    }
+    const picks = [...recommended[state.occasion]];
+    if (!picks.includes(state.theme)) picks[3] = state.theme;
+    $("suggestedThemes").replaceChildren();
+    el.themeGrid.replaceChildren();
+    function makeButton(th, quick) {
+      const btn = document.createElement("button");
+      const name = th.names[state.lang];
+      btn.type = "button";
+      btn.className = (quick ? "swatch" : "theme-card") + (th === current ? " active" : "");
+      btn.dataset.theme = th.id;
+      btn.setAttribute("aria-pressed", String(th === current));
+      btn.setAttribute("aria-label", name);
+      btn.title = name;
+      const image = portraitScreen.matches && th.portrait ? th.portrait : th.img;
+      btn.innerHTML = `<span class="theme-thumb"><img src="${image}" alt="" loading="lazy" /></span>`;
+      if (!quick) btn.innerHTML += `<span class="t-name">${escapeHtml(name)}</span><small>${escapeHtml(t.particles[th.particle])}</small>`;
+      btn.onclick = () => {
+        chooseTheme(th);
+        const parent = quick ? $("suggestedThemes") : el.themeGrid;
+        parent.querySelector(".active")?.focus({ preventScroll: true });
+      };
+      return btn;
+    }
+    for (const id of picks) $("suggestedThemes").appendChild(makeButton(THEMES.find(th => th.id === id), true));
+    for (const th of THEMES) {
+      if (state.group === "all" || th.group === state.group) el.themeGrid.appendChild(makeButton(th, false));
+    }
+  }
+
+  $("browseThemes").addEventListener("click", () => {
+    state.group = "all";
+    renderThemes();
+    $("themeDetails").open = true;
+    $("themeDetails").scrollIntoView({ block: "start" });
+    $("themeDetails").querySelector("summary").focus({ preventScroll: true });
+  });
+
+  function playbackSettings() {
+    const th = THEMES.find(x => x.id === state.theme);
+    return {
+      layout: th.layout,
+      motion: state.anim === "auto" ? th.motion : state.anim,
+      slideMs: ({ fast: 3200, normal: 4800, slow: 6500 })[state.speed] || th.ms,
+      activeEffect: activeParticleMode(),
+    };
   }
 
   function renderAnims() {
+    const th = THEMES.find(x => x.id === state.theme);
+    const recommendedMotion = ANIMS.find(a => a.id === th.motion);
+    const name = ANIMS.find(a => a.id === playbackSettings().motion).sub[state.lang];
+    $("selectedMotion").textContent = name;
     el.animGrid.innerHTML = "";
-    ANIMS.forEach((a) => {
+    const auto = { id: "auto", name: I18N[state.lang].particles.auto, sub: recommendedMotion.sub };
+    [auto, ...ANIMS].forEach((a) => {
       const btn = document.createElement("button");
       btn.type = "button";
+      btn.setAttribute("aria-pressed", String(state.anim === a.id));
       btn.className = `anim-card${state.anim === a.id ? " active" : ""}`;
       btn.innerHTML = `<strong>${escapeHtml(a.name)}</strong><span>${escapeHtml(a.sub[state.lang])}</span>`;
       btn.addEventListener("click", () => {
@@ -715,7 +802,8 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `chip${state.particle === id ? " active" : ""}`;
-      btn.textContent = label;
+      btn.textContent = id === "auto" ? label + " · " + t.particles[THEMES.find(th => th.id === state.theme).particle] : label;
+      btn.setAttribute("aria-pressed", String(id === state.particle));
       btn.addEventListener("click", () => {
         state.particle = id;
         renderParticleChips();
@@ -727,12 +815,17 @@
   function renderSelects() {
     const t = I18N[state.lang];
     el.musicSelect.innerHTML = Object.entries(t.tracks).map(([k, v]) => `<option value="${k}"${state.track === k ? " selected" : ""}>${escapeHtml(v)}</option>`).join("");
-    el.speedSelect.innerHTML = Object.entries(t.speeds).map(([k, v]) => `<option value="${k}"${state.speed === k ? " selected" : ""}>${escapeHtml(v)}</option>`).join("");
+    const auto = t.particles.auto + " · " + (THEMES.find(th => th.id === state.theme).ms / 1000).toFixed(1) + " s";
+    el.speedSelect.innerHTML = Object.entries({ auto, ...t.speeds }).map(([k, v]) => `<option value="${k}"${state.speed === k ? " selected" : ""}>${escapeHtml(v)}</option>`).join("");
   }
 
   function renderMemoryList() {
     const t = I18N[state.lang];
-    el.photoCountPill.textContent = `${state.memories.length} / ${MAX_PHOTOS}`;
+    el.photoCountPill.textContent = `${showingDemo() ? 0 : state.memories.length} / ${MAX_PHOTOS}`;
+    el.galleryHint.textContent = state.importing ? t.importing : showingDemo() ? t.demoHint : t.dropHint;
+    $("galleryDetails").hidden = !state.memories.length;
+    $("galleryLabel").textContent = (showingDemo() ? t.samples : t.manage) + " · " + state.memories.length;
+    $("galleryStrip").innerHTML = state.memories.slice(0, 4).map(m => `<img src="${m.src}" alt="" />`).join("");
     el.memoryList.innerHTML = "";
     state.memories.forEach((m, idx) => {
       const row = document.createElement("div");
@@ -744,19 +837,20 @@
           <input type="text" class="date-input" placeholder="${escapeHtml(t.datePlaceholder)}" maxlength="24" value="${escapeHtml(m.date)}" />
         </div>
         <div class="memory-actions">
-          <button type="button" class="mini-icon-btn move-up" aria-label="Up" ${idx === 0 ? "disabled" : ""}>
+          <button type="button" class="mini-icon-btn move-up" aria-label="${t.up} ${idx + 1}" ${idx === 0 ? "disabled" : ""}>
             <svg class="icon sm" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
           </button>
-          <button type="button" class="mini-icon-btn move-down" aria-label="Down" ${idx === state.memories.length - 1 ? "disabled" : ""}>
+          <button type="button" class="mini-icon-btn move-down" aria-label="${t.down} ${idx + 1}" ${idx === state.memories.length - 1 ? "disabled" : ""}>
             <svg class="icon sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <button type="button" class="mini-icon-btn danger remove-mem" aria-label="Remove">
+          <button type="button" class="mini-icon-btn danger remove-mem" aria-label="${t.remove} ${idx + 1}">
             <svg class="icon sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
       `;
+      if (m.demoKey) row.addEventListener("input", () => edited.add("samples"));
       row.querySelector(".caption-input").addEventListener("input", (e) => { m.caption = e.target.value; renderPreviewBoard(); });
-      row.querySelector(".date-input").addEventListener("input", (e) => { m.date = e.target.value; });
+      row.querySelector(".date-input").addEventListener("input", (e) => { m.date = e.target.value; renderPreviewBoard(); });
       row.querySelector(".move-up").addEventListener("click", () => {
         if (idx === 0) return;
         [state.memories[idx - 1], state.memories[idx]] = [state.memories[idx], state.memories[idx - 1]];
@@ -768,7 +862,7 @@
         renderMemoryList(); renderPreviewBoard();
       });
       row.querySelector(".remove-mem").addEventListener("click", () => {
-        state.memories.splice(idx, 1); renderMemoryList(); renderPreviewBoard();
+        removePhotos(idx);
       });
       el.memoryList.appendChild(row);
     });
@@ -776,16 +870,16 @@
 
   function renderPreviewBoard() {
     const occ = OCCASIONS.find((o) => o.id === state.occasion) || OCCASIONS[0];
-    const animObj = ANIMS.find((a) => a.id === state.anim) || ANIMS[0];
     el.previewTag.textContent = occ.tag;
     el.playerOccasionTag.textContent = occ.tag;
-    el.previewAnimBadge.textContent = animObj.name;
+    el.previewAnimBadge.textContent = THEMES.find(th => th.id === state.theme).names[state.lang];
     el.previewTitle.textContent = state.title.trim() || occ.title[state.lang];
     el.previewTo.textContent = state.to.trim() || "—";
 
     el.previewPinboard.innerHTML = "";
     const tilts = [-8, 3, -4, 7], ys = [8, -10, 6, -4];
-    state.memories.slice(0, 4).forEach((m, i) => {
+    const size = { fan: 4, letter: 2, cameo: 1, wide: 1, album: 1 }[el.body.dataset.layout];
+    state.memories.slice(0, size).forEach((m, i) => {
       const card = document.createElement("div");
       card.className = "mini-polaroid";
       card.style.setProperty("--rot", `${tilts[i % 4]}deg`);
@@ -806,6 +900,7 @@
   }
 
   function applyI18n(lang, swapCopy = false) {
+    const previous = I18N[state.lang];
     state.lang = lang;
     const t = I18N[lang];
     document.documentElement.lang = lang;
@@ -815,12 +910,13 @@
     });
     if (swapCopy) {
       const occ = OCCASIONS.find((o) => o.id === state.occasion) || OCCASIONS[0];
-      state.title = occ.title[lang];
-      state.closing = occ.closing[lang];
-      el.inputStoryTitle.value = state.title;
-      el.inputClosing.value = state.closing;
-      state.memories.forEach((m, i) => {
-        if (m.isDemo && t.demoMemories[i]) { m.caption = t.demoMemories[i].caption; m.date = t.demoMemories[i].date; }
+      syncStoryFields(occ);
+      state.memories.forEach(m => {
+        if (!m.demoKey) return;
+        const [oldDate, oldCaption] = previous.demos[m.demoKey];
+        const [date, caption] = t.demos[m.demoKey];
+        if (m.date === oldDate) m.date = date;
+        if (m.caption === oldCaption) m.caption = caption;
       });
     }
     Music.syncUI();
@@ -830,301 +926,94 @@
   // -------------------------------------------------------------------------
   // 10. Full-Screen Story Player (All 6 Distinct Slide Layouts!)
   // -------------------------------------------------------------------------
-  function totalSlides() { return state.memories.length + 2; }
-
-  function buildProgressBars() {
-    el.progressSegments.innerHTML = Array.from({ length: totalSlides() })
-      .map(() => `<div class="seg-track"><div class="seg-fill"></div></div>`)
-      .join("");
-  }
-
-  function updateProgressUI() {
-    el.playerChapterLabel.textContent = `${state.slideIndex + 1} / ${totalSlides()}`;
-    el.progressSegments.querySelectorAll(".seg-track").forEach((tr, i) => {
-      const f = tr.firstChild;
-      if (i < state.slideIndex) { tr.classList.add("done"); f.style.width = "100%"; }
-      else if (i === state.slideIndex) { tr.classList.remove("done"); f.style.width = `${Math.min(100, state.progress * 100)}%`; }
-      else { tr.classList.remove("done"); f.style.width = "0%"; }
-    });
-  }
-
-  function renderSlide(idx) {
-    const t = I18N[state.lang];
-    const occ = OCCASIONS.find((o) => o.id === state.occasion) || OCCASIONS[0];
-    state.slideIndex = Math.max(0, Math.min(totalSlides() - 1, idx));
-    state.progress = 0;
-    el.playerStage.className = `player-stage mode-${state.anim}`;
-
-    if (state.slideIndex === 0) {
-      const fan = state.memories.slice(0, 3);
-      el.playerStage.innerHTML = `
-        <div class="slide-intro">
-          <div class="intro-year">${escapeHtml(occ.tag)}</div>
-          <h1 class="intro-title">${escapeHtml(state.title || occ.title[state.lang])}</h1>
-          <p class="intro-to">${escapeHtml(t.cardTo)} <strong>${escapeHtml(state.to || "—")}</strong></p>
-          <div class="intro-fan">${fan.map((m) => `<div class="intro-fan-card"><img src="${m.src}" alt="" /></div>`).join("")}</div>
-        </div>
-      `;
-    } else if (state.slideIndex <= state.memories.length) {
-      const mIdx = state.slideIndex - 1;
-      const m = state.memories[mIdx];
-      const num = String(mIdx + 1).padStart(2, "0");
-      const cap = escapeHtml(m.caption || state.title);
-      const dt = escapeHtml(m.date || "2026");
-
-      if (state.anim === "cinema") {
-        el.playerStage.innerHTML = `
-          <div class="cinema-wrap">
-            <div class="cinema-bar"><span>${escapeHtml(occ.tag)}</span><span>CHAPTER ${num}</span></div>
-            <div class="cinema-screen">
-              <img src="${m.src}" alt="" />
-              <div class="cinema-subtitle"><span>${dt}</span><h2>${cap}</h2></div>
-            </div>
-            <div class="cinema-bar"><span>SUKSAN STORY</span><span>35MM</span></div>
-          </div>`;
-      } else if (state.anim === "editorial") {
-        el.playerStage.innerHTML = `
-          <div class="mag-spread">
-            <div class="mag-photo"><img src="${m.src}" alt="" /></div>
-            <div class="mag-copy">
-              <div class="mag-big-num">${num}</div>
-              <div class="mag-date">${dt}</div>
-              <h2 class="mag-headline">${cap}</h2>
-            </div>
-          </div>`;
-      } else if (state.anim === "postcards") {
-        el.playerStage.innerHTML = `
-          <div class="postcard">
-            <div class="pc-left"><img src="${m.src}" alt="" /></div>
-            <div class="pc-right">
-              <div class="pc-stamp"><span>26</span><small>${state.occasion === "xmas" ? "XMAS" : "POST"}</small></div>
-              <div class="pc-lines">
-                <p>${cap}</p>
-                <span class="pc-date">${dt} · ${escapeHtml(t.cardTo)} ${escapeHtml(state.to)}</span>
-              </div>
-            </div>
-          </div>`;
-      } else if (state.anim === "filmreel") {
-        const sp = Array.from({ length: 12 }).map(() => `<span class="sprocket"></span>`).join("");
-        el.playerStage.innerHTML = `
-          <div class="film-strip">
-            <div class="sprockets">${sp}</div>
-            <div class="film-frame">
-              <img src="${m.src}" alt="" />
-              <span class="film-timestamp">'26 · ${num}</span>
-            </div>
-            <div class="film-caption">${cap}</div>
-            <div class="sprockets">${sp}</div>
-          </div>`;
-      } else if (state.anim === "snowglobe") {
-        el.playerStage.innerHTML = `
-          <div class="globe-wrap">
-            <div class="globe-arch"><img src="${m.src}" alt="" /></div>
-            <span class="globe-date">${dt}</span>
-            <h2 class="globe-title">${cap}</h2>
-          </div>`;
-      } else {
-        // Polaroid Drop
-        const tilt = mIdx % 2 === 0 ? "-2.4deg" : "2.3deg";
-        el.playerStage.innerHTML = `
-          <div class="slide-memory">
-            <div class="pol-frame" style="--card-rot:${tilt}">
-              <img src="${m.src}" alt="" />
-              <div class="pol-note"><span>${cap}</span><strong>${dt}</strong></div>
-            </div>
-          </div>`;
-      }
-    } else {
-      const rots = [-4, 2.5, -2, 3.8, -3.2, 2, -1.8, 3.4, -2.8, 2.2, -3.6, 1.6];
-      el.playerStage.innerHTML = `
-        <div class="slide-board">
-          <div class="board-header">
-            <div class="intro-year">${escapeHtml(occ.tag)}</div>
-            <h2>${escapeHtml(state.title)}</h2>
-            <p>${escapeHtml(state.closing)}</p>
-          </div>
-          <div class="pinboard-grid">
-            ${state.memories
-              .map((m, i) => `<button type="button" class="pinned-photo" data-idx="${i}" style="--rot:${rots[i % 12]}deg;--tape-rot:${i % 2 === 0 ? -4 : 4}deg;--delay:${(i * 0.08).toFixed(2)}s"><img src="${m.src}" alt="" /><span class="pinned-photo-caption">${escapeHtml(m.caption || m.date || `#${i + 1}`)}</span></button>`)
-              .join("")}
-          </div>
-          <div class="board-signoff">
-            <span>${escapeHtml(t.cardTo)} <strong>${escapeHtml(state.to)}</strong></span><span>·</span>
-            <span>${escapeHtml(t.cardFrom)} <strong>${escapeHtml(state.from)}</strong></span>
-          </div>
-          <div class="board-actions">
-            <button type="button" class="primary-cta" id="boardExportBtn">${escapeHtml(t.exportHtml)}</button>
-            <button type="button" class="secondary-cta" id="boardReplayBtn">${escapeHtml(t.replayBtn)}</button>
-            <button type="button" class="secondary-cta" id="boardCloseBtn">${escapeHtml(t.closeBtn)}</button>
-          </div>
-        </div>`;
-      el.playerStage.querySelectorAll(".pinned-photo").forEach((c) => c.addEventListener("click", () => openLightbox(state.memories[Number(c.dataset.idx)])));
-      $("boardExportBtn")?.addEventListener("click", exportStandaloneHtml);
-      $("boardReplayBtn")?.addEventListener("click", () => renderSlide(0));
-      $("boardCloseBtn")?.addEventListener("click", closeStoryPlayer);
-    }
-
-    updateProgressUI();
-  }
-
-  function startAutoTimer() {
-    clearInterval(state.timerId);
-    const tick = 80;
-    state.timerId = setInterval(() => {
-      if (state.paused || el.storyPlayer.classList.contains("hidden") || !el.lightbox.classList.contains("hidden")) return;
-      if (state.slideIndex === totalSlides() - 1) { state.progress = 1; updateProgressUI(); return; }
-      state.progress += tick / (SPEED_MS[state.speed] || 4800);
-      if (state.progress >= 1) renderSlide(state.slideIndex + 1);
-      else updateProgressUI();
-    }, tick);
-  }
-
   function openStoryPlayer() {
+    if (state.importing) { showToast(I18N[state.lang].importing); return; }
     if (!state.memories.length) { showToast(I18N[state.lang].toastNeedPhoto); return; }
     syncThemeClass();
-    state.paused = false;
-    el.pauseIcon.classList.remove("hidden");
-    el.playIcon.classList.add("hidden");
-    buildProgressBars();
-    el.body.classList.add("player-open");
-    el.storyPlayer.classList.remove("hidden");
-    renderSlide(0);
-    startAutoTimer();
-  }
-
-  function closeStoryPlayer() {
-    el.body.classList.remove("player-open");
-    el.storyPlayer.classList.add("hidden");
-    clearInterval(state.timerId);
-  }
-
-  function openLightbox(m) {
-    if (!m) return;
-    el.lightboxImg.src = m.src;
-    el.lightboxDate.textContent = m.date || "2026";
-    el.lightboxCaption.textContent = m.caption || "";
-    el.lightbox.classList.remove("hidden");
+    const occ = OCCASIONS.find(o => o.id === state.occasion);
+    state.tag = occ.tag;
+    state.defaultTitle = occ.title[state.lang];
+    Object.assign(state, playbackSettings());
+    player.open();
   }
 
   // -------------------------------------------------------------------------
-  // 11. Standalone Offline HTML5 Exporter (.html) with ALL 9 themes & 6 modes!
+  // 11. Standalone Offline HTML5 Exporter (.html) with 20 themes & 6 modes!
   // -------------------------------------------------------------------------
   async function exportStandaloneHtml() {
     const t = I18N[state.lang];
+    if (state.importing) { showToast(t.importing); return; }
     if (!state.memories.length) { showToast(t.toastNeedPhoto); return; }
     showToast(t.toastExporting, 3500);
     const th = THEMES.find((x) => x.id === state.theme) || THEMES[0];
     const occ = OCCASIONS.find((o) => o.id === state.occasion) || OCCASIONS[0];
-    const [bgDataUrl, ...photoDataUrls] = await Promise.all([
-      urlToDataUrl(th.img, 1280, 0.78),
-      ...state.memories.map((m) => urlToDataUrl(m.src, 1000, 0.8)),
-    ]);
-
+    // Snapshot the selection before awaiting any image reads.
     const payload = {
       lang: state.lang,
       theme: state.theme,
-      decor: th.decor || "",
-      anim: state.anim,
-      particle: activeParticleMode(),
+      ...playbackSettings(),
       track: state.track,
-      speedMs: SPEED_MS[state.speed] || 4800,
       tag: occ.tag,
-      isXmas: state.occasion === "xmas",
+      occasion: state.occasion,
+      defaultTitle: occ.title[state.lang],
       title: state.title,
       to: state.to,
       from: state.from,
       closing: state.closing,
-      bg: bgDataUrl,
-      memories: state.memories.map((m, i) => ({ src: photoDataUrls[i], date: m.date || "2026", caption: m.caption || "" })),
-      labels: { to: t.cardTo, from: t.cardFrom, replay: t.replayBtn },
-    };
+      memories: state.memories.map(({ src, date, caption }) => ({ src, date: date || "2026", caption: caption || "" })),
 
-    const json = JSON.stringify(payload).replace(/</g, "\\u003c");
-    const holly = XMAS_HOLLY_SVG.replace(/"/g, "'");
-    const html = `<!DOCTYPE html><html lang="${state.lang}"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>${escapeHtml(state.title)} — SukSan Story</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Mali:wght@500;600&family=Noto+Sans+Lao:wght@400;500;600&display=swap" rel="stylesheet"/>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;font-family:"IBM Plex Sans Thai","Noto Sans Lao",system-ui,sans-serif;background:#1a1612}
-.theme-christmas-snow{--ink:#1e3244;--mut:#466078;--acc:#9e3232;--scrim:rgba(238,245,250,.18);--pb:rgba(255,255,255,.84);--pbd:rgba(30,50,68,.16);--sh:0 1px 10px rgba(255,255,255,.7)}
-.theme-christmas-pine{--ink:#fdf5e4;--mut:#e6cfa0;--acc:#e5b864;--scrim:rgba(6,28,20,.22);--pb:rgba(8,36,26,.68);--pbd:rgba(229,184,100,.4);--sh:0 2px 14px rgba(0,0,0,.45)}
-.theme-confetti{--ink:#2c2620;--mut:#695c50;--acc:#a6462d;--scrim:rgba(252,248,240,.14);--pb:rgba(255,253,249,.85);--pbd:rgba(44,38,32,.14);--sh:none}
-.theme-vintage-kraft{--ink:#2d2219;--mut:#614d3c;--acc:#8c3d28;--scrim:rgba(221,208,186,.12);--pb:rgba(250,244,233,.82);--pbd:rgba(45,34,25,.16);--sh:none}
-.theme-warm-linen{--ink:#28221b;--mut:#5d5144;--acc:#825f33;--scrim:rgba(248,243,234,.16);--pb:rgba(255,253,249,.82);--pbd:rgba(40,34,27,.14);--sh:none}
-.theme-dokchampa{--ink:#2b241c;--mut:#615445;--acc:#7a5c2c;--scrim:rgba(252,248,240,.15);--pb:rgba(255,253,249,.84);--pbd:rgba(122,92,44,.2);--sh:none}
-.theme-vientiane-dusk{--ink:#fff6e6;--mut:#f1cfa0;--acc:#f3ca7c;--scrim:rgba(16,20,36,.34);--pb:rgba(16,20,36,.6);--pbd:rgba(243,202,124,.4);--sh:0 2px 16px rgba(10,12,24,.6)}
-.theme-blush-diary{--ink:#402624;--mut:#744d49;--acc:#9c524b;--scrim:rgba(255,246,244,.16);--pb:rgba(255,252,251,.84);--pbd:rgba(156,82,75,.24);--sh:none}
-.theme-midnight-film{--ink:#fcf7ee;--mut:#e3cc9f;--acc:#ecd3a3;--scrim:rgba(12,16,28,.28);--pb:rgba(12,16,28,.6);--pbd:rgba(236,211,163,.36);--sh:0 2px 16px rgba(6,8,16,.65)}
-.app{position:fixed;inset:0;display:flex;flex-direction:column;color:var(--ink)}
-.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:dr 24s ease-in-out infinite alternate}
-@keyframes dr{from{transform:scale(1.03)}to{transform:scale(1.1) translate(-1.2%,-1%)}}
-.scrim,.dec,#cv{position:absolute;inset:0;pointer-events:none}.scrim{background:var(--scrim)}#cv{z-index:4}
-.top{position:relative;z-index:20;padding:14px 20px 0}.bars{display:flex;gap:6px}.bt{flex:1;height:3px;border-radius:99px;background:rgba(128,118,104,.35);overflow:hidden}.bf{height:100%;width:0%;background:var(--acc)}.bt.done .bf{width:100%}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.pill{font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--pb);border:1px solid var(--pbd)}.ibtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--pbd);background:var(--pb);color:var(--ink);cursor:pointer;margin-left:6px}
-.stage{position:relative;z-index:12;flex:1;display:flex;align-items:flex-start;justify-content:center;padding:20px 26px 36px;overflow-y:auto;perspective:1400px}
-.wrap{margin:auto 0;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
-.nz{position:absolute;top:76px;bottom:0;width:14%;z-index:15;border:none;background:transparent;cursor:pointer}.nz.l{left:0}.nz.r{right:0}
-@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
-@keyframes fl{from{opacity:0;transform:rotateY(-75deg) scale(.88)}to{opacity:1;transform:rotateY(0) scale(1)}}
-@keyframes drop{from{opacity:0;transform:translateY(-85px) rotate(6deg)}to{opacity:1;transform:translateY(0) rotate(var(--r,-2deg))}}
-@keyframes sl{from{opacity:0;transform:translateX(95px)}to{opacity:1;transform:translateX(0)}}
-@keyframes gf{from{transform:translateY(0)}to{transform:translateY(-9px)}}
-@keyframes pin{from{opacity:0;transform:translateY(28px) scale(.85)}to{opacity:1;transform:translateY(0) scale(1) rotate(var(--r,-2deg))}}
-.yr{font-family:"Cormorant Garamond",serif;font-size:clamp(18px,2.8vw,24px);font-weight:700;letter-spacing:.26em;color:var(--acc)}
-.tt{font-family:"Cormorant Garamond","IBM Plex Sans Thai","Noto Sans Lao",serif;font-size:clamp(30px,5.4vw,54px);font-weight:700;line-height:1.15;text-shadow:var(--sh);margin:6px 0}
-.fan{display:flex;margin-top:16px}.fc{width:clamp(112px,18vw,172px);background:#fffdf9;padding:8px 8px 24px;box-shadow:0 20px 44px rgba(0,0,0,.28);margin:0 -18px}.fc img{width:100%;aspect-ratio:4/3.8;object-fit:cover;display:block}
-.cw{max-width:820px;width:100%;background:#0c0c0d;border-radius:10px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45);animation:up .7s ease both}.cb{height:24px;background:#08080a}.cs{position:relative;aspect-ratio:16/9;overflow:hidden}.cs img{width:100%;height:100%;object-fit:cover;animation:kb 5.6s ease-out forwards}.csub{position:absolute;inset:auto 0 0 0;padding:40px 24px 18px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fffaf0}
-.pf{position:relative;background:#fffdf9;padding:12px 12px 42px;box-shadow:0 26px 64px rgba(0,0,0,.3);max-width:min(490px,84vw);width:100%;animation:drop .85s cubic-bezier(.22,1.2,.36,1) both}.pf img{width:100%;aspect-ratio:4/3.4;object-fit:cover;display:block}.pn{position:absolute;left:14px;right:14px;bottom:12px;font-family:"Mali","Noto Sans Lao",cursive;font-size:13px;color:#3c3228;display:flex;justify-content:space-between}
-.mg{max-width:880px;width:100%;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;background:rgba(255,253,249,.92);color:#221d18;padding:24px;border-radius:6px;text-align:left;animation:up .7s ease both}.mg img{width:100%;aspect-ratio:4/4.2;object-fit:cover}.mn{font-family:"Cormorant Garamond",serif;font-size:58px;font-weight:700;color:#a6462d}
-.pc{max-width:800px;width:100%;display:grid;grid-template-columns:1.2fr .8fr;background:#fbf7ef;color:#2b231b;padding:16px;border-radius:6px;animation:fl .85s ease both}.pc img{width:100%;aspect-ratio:4/3.2;object-fit:cover}.pcr{padding-left:18px;border-left:1px dashed #c8bba6;display:flex;flex-direction:column;justify-content:space-between;text-align:left}.st{align-self:flex-end;width:54px;height:66px;border:2px dashed #a6462d;background:#f4e6de;display:grid;place-items:center;color:#a6462d;font-weight:700}
-.fs{max-width:720px;width:100%;background:#141210;border-radius:6px;overflow:hidden;animation:sl .7s ease both}.sp{height:24px;background:#0e0c0a;display:flex;justify-content:space-around;align-items:center}.sk{width:20px;height:12px;background:rgba(255,250,240,.18);border-radius:2px}.ff{position:relative;margin:0 20px;aspect-ratio:4/3;overflow:hidden}.ff img{width:100%;height:100%;object-fit:cover;animation:kb 5.2s ease-out forwards}.ts{position:absolute;right:14px;bottom:12px;font-family:monospace;color:#ff9c42;font-weight:700}
-.gw{display:flex;flex-direction:column;align-items:center;gap:14px;animation:gf 4.6s ease-in-out infinite alternate}.ga{width:min(380px,78vw);aspect-ratio:3/3.7;border-radius:999px 999px 22px 22px;overflow:hidden;border:6px solid rgba(255,255,255,.86);box-shadow:0 28px 66px rgba(20,30,45,.32)}.ga img{width:100%;height:100%;object-fit:cover;animation:kb 5.8s ease-out forwards}
-.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:16px 0}.pp{position:relative;width:clamp(146px,21vw,202px);background:#fffdf9;padding:8px 8px 28px;border:none;box-shadow:0 16px 34px rgba(0,0,0,.24);cursor:pointer;opacity:0;animation:pin .7s cubic-bezier(.22,1.15,.36,1) forwards;animation-delay:var(--d,0s)}.pp img{width:100%;aspect-ratio:4/3.8;object-fit:cover;display:block}.pp span{position:absolute;left:9px;right:9px;bottom:7px;font-family:"Mali","Noto Sans Lao",cursive;font-size:10.5px;color:#3d342b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cta{border:none;background:#a6462d;color:#fffdf9;font-family:inherit;font-size:13px;font-weight:600;padding:11px 24px;border-radius:99px;cursor:pointer;margin-top:8px}
-.lb{position:fixed;inset:0;z-index:50;background:rgba(16,12,8,.88);display:grid;place-items:center;padding:20px}.lb.h{display:none}.lbc{max-width:680px;width:100%;background:#fffdf9;padding:12px 12px 18px;border-radius:6px;text-align:center;color:#221d18}.lbc img{width:100%;max-height:68vh;object-fit:contain;background:#181410;display:block}
-.xc-tl,.xc-tr{position:absolute;top:0;width:170px}.xc-tl{left:0}.xc-tr{right:0;transform:scaleX(-1)}.fsb{position:absolute;top:4px;left:0;right:0;display:flex;justify-content:space-around}.fb{width:7px;height:7px;border-radius:50%;background:#ffdf91;box-shadow:0 0 12px 4px rgba(255,212,118,.7)}
-@media(max-width:720px){.mg,.pc{grid-template-columns:1fr}.pcr{border-left:none;padding-left:0;margin-top:12px}}
-</style></head><body class="theme-${state.theme}"><div class="app"><img class="bg" id="bg" alt=""/><div class="dec" id="dec"></div><div class="scrim"></div><canvas id="cv"></canvas>
-<div class="top"><div class="bars" id="bars"></div><div class="row"><div class="pill" id="lbl"></div><div><button class="ibtn" id="mb">♪</button><button class="ibtn" id="pb">❚❚</button></div></div></div>
-<button class="nz l" id="prev"></button><button class="nz r" id="next"></button><div class="stage" id="st"></div></div>
-<div class="lb h" id="lb"><div class="lbc"><img id="lbi" alt=""/><p id="lbp" style="font-size:20px;font-weight:600;margin-top:8px"></p></div></div>
+    };
+    const card = playerTemplate.cloneNode(true);
+    const lightbox = lightboxTemplate.cloneNode(true);
+    card.querySelector("#playerDecor").innerHTML = el.playerDecor.innerHTML;
+    card.querySelectorAll("[data-i18n]").forEach(n => { n.textContent = t[n.dataset.i18n]; });
+    let style;
+    try {
+      const [bg, portrait, ...photos] = await Promise.all([
+        urlToDataUrl(th.img, 1280, 0.8),
+        th.portrait ? urlToDataUrl(th.portrait, 1280, 0.8) : null,
+        ...payload.memories.map(m => urlToDataUrl(m.src, 1000, 0.8)),
+      ]);
+      if (location.protocol === "file:") style = window.SUKSAN_PLAYER_CSS;
+      else {
+        const response = await fetch("styles.css");
+        if (!response.ok) throw new Error("Missing stylesheet");
+        style = await response.text();
+      }
+      if (!style) throw new Error("Missing player styles");
+      style = style.replace(/url\("assets\/[^"]+"\)/g, "none");
+      payload.bg = bg;
+      payload.portrait = portrait;
+      payload.memories.forEach((m, i) => { m.src = photos[i]; });
+    } catch {
+      showToast(t.exportError, 5500);
+      return;
+    }
+
+    const labels = {};
+    for (const key of ["cardTo", "cardFrom", "prev", "next", "pause", "resume", "more", "zoomHint",
+      "closeBtn", "close", "musicOn", "musicOff", "exportHtml"]) labels[key] = t[key];
+    const json = JSON.stringify([payload, { [payload.lang]: labels }]).replace(/</g, "\\u003c");
+    const html = `<!DOCTYPE html>
+<html lang="${payload.lang}"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escapeHtml(payload.title || payload.defaultTitle)} — SukSan Story</title>
+<style>${style}</style></head><body class="theme-${payload.theme} standalone">
+${card.outerHTML}${lightbox.outerHTML}
 <script>
-const D=${json},H=${JSON.stringify(holly)};
-document.getElementById("bg").src=D.bg;
-if(D.decor==="xmas"){document.getElementById("dec").innerHTML='<div class="fsb">'+'<span class="fb"></span>'.repeat(10)+'</div><div class="xc-tl">'+H+'</div><div class="xc-tr">'+H+'</div>'}
-let idx=0,prog=0,paused=false,mOn=false,ac=null,mt=null,ms=0;const tot=D.memories.length+2,e=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const bars=document.getElementById("bars"),st=document.getElementById("st"),lbl=document.getElementById("lbl");
-bars.innerHTML=Array.from({length:tot}).map(()=>'<div class="bt"><div class="bf"></div></div>').join("");
-function upd(){lbl.textContent=D.tag+" · "+(idx+1)+"/"+tot;bars.querySelectorAll(".bt").forEach((b,i)=>{const f=b.firstChild;if(i<idx){b.classList.add("done");f.style.width="100%"}else if(i===idx){b.classList.remove("done");f.style.width=(prog*100)+"%"}else{b.classList.remove("done");f.style.width="0%"}})}
-function show(n){idx=Math.max(0,Math.min(tot-1,n));prog=0;if(idx===0){st.innerHTML='<div class="wrap" style="animation:up .8s ease both"><div class="yr">'+e(D.tag)+'</div><h1 class="tt">'+e(D.title)+'</h1><div style="color:var(--mut)">'+e(D.labels.to)+' <strong>'+e(D.to)+'</strong></div><div class="fan">'+D.memories.slice(0,3).map((m,i)=>'<div class="fc" style="transform:rotate('+([-9,1,10][i]||0)+'deg)"><img src="'+m.src+'"/></div>').join("")+'</div></div>'}
-else if(idx<=D.memories.length){const m=D.memories[idx-1],num=String(idx).padStart(2,"0"),c=e(m.caption||D.title),d=e(m.date||"2026");let h="";
-if(D.anim==="cinema")h='<div class="cw"><div class="cb"></div><div class="cs"><img src="'+m.src+'"/><div class="csub"><small style="color:#f3ca7c">'+d+'</small><h2>'+c+'</h2></div></div><div class="cb"></div></div>';
-else if(D.anim==="editorial")h='<div class="mg"><img src="'+m.src+'"/><div><div class="mn">'+num+'</div><small style="color:#7a6d5e;letter-spacing:.18em">'+d+'</small><h2 style="font-size:28px;margin-top:8px">'+c+'</h2></div></div>';
-else if(D.anim==="postcards")h='<div class="pc"><img src="'+m.src+'"/><div class="pcr"><div class="st">'+(D.isXmas?"XMAS":"26")+'</div><div><p style="font-family:Mali,cursive;font-size:16px">'+c+'</p><small style="color:#7c6f60">'+d+'</small></div></div></div>';
-else if(D.anim==="filmreel"){const s='<div class="sp">'+'<span class="sk"></span>'.repeat(12)+'</div>';h='<div class="fs">'+s+'<div class="ff"><img src="'+m.src+'"/><span class="ts">&#39;26 · '+num+'</span></div><div style="color:#f6eedf;padding:12px 16px 4px;font-size:22px">'+c+'</div>'+s+'</div>'}
-else if(D.anim==="snowglobe")h='<div class="gw"><div class="ga"><img src="'+m.src+'"/></div><small style="color:var(--acc);letter-spacing:.2em">'+d+'</small><h2 class="tt" style="font-size:clamp(22px,3vw,34px)">'+c+'</h2></div>';
-else h='<div class="pf" style="--r:'+(idx%2?'-2deg':'2deg')+'"><img src="'+m.src+'"/><div class="pn"><span>'+c+'</span><strong>'+d+'</strong></div></div>';
-st.innerHTML='<div class="wrap">'+h+'</div>'}
-else{const rs=[-4,2.5,-2,3.5,-3,2];st.innerHTML='<div class="wrap" style="max-width:1040px"><div class="yr">'+e(D.tag)+'</div><h2 class="tt" style="font-size:clamp(26px,4vw,42px)">'+e(D.title)+'</h2><p style="color:var(--mut);max-width:650px;line-height:1.65">'+e(D.closing)+'</p><div class="grid">'+D.memories.map((m,i)=>'<button class="pp" data-i="'+i+'" style="--r:'+rs[i%6]+'deg;--d:'+(i*.08)+'s"><img src="'+m.src+'"/><span>'+e(m.caption||m.date)+'</span></button>').join("")+'</div><div style="color:var(--mut);font-size:14px">'+e(D.labels.to)+' <strong>'+e(D.to)+'</strong> · '+e(D.labels.from)+' <strong>'+e(D.from)+'</strong></div><button class="cta" id="rp">'+e(D.labels.replay)+'</button></div>';
-st.querySelectorAll(".pp").forEach(b=>b.onclick=()=>{const m=D.memories[+b.dataset.i];document.getElementById("lbi").src=m.src;document.getElementById("lbp").textContent=(m.date?m.date+" — ":"")+m.caption;document.getElementById("lb").classList.remove("h")});document.getElementById("rp").onclick=()=>show(0)}upd()}
-document.getElementById("lb").onclick=()=>document.getElementById("lb").classList.add("h");document.getElementById("prev").onclick=()=>show(idx-1);document.getElementById("next").onclick=()=>show(idx+1);
-document.getElementById("pb").onclick=()=>{paused=!paused;document.getElementById("pb").textContent=paused?"▶":"❚❚"};
-const ns=D.track==="jingle"?[659.25,659.25,659.25,0,659.25,659.25,659.25,0,659.25,783.99,523.25,587.33,659.25,0]:[261.63,329.63,392,523.25,493.88,392,329.63,392,440,523.25,392,329.63,293.66,329.63,392,261.63];
-function pl(f){if(!ac||!f)return;const n=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=D.track==="jingle"?"triangle":"sine";o.frequency.setValueAtTime(f,n);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.048,n+.03);g.gain.exponentialRampToValueAtTime(.0001,n+1.35);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+1.4)}
-document.getElementById("mb").onclick=()=>{mOn=!mOn;if(mOn){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();pl(ns[ms++%ns.length]);mt=setInterval(()=>{if(mOn)pl(ns[ms++%ns.length])},D.track==="jingle"?420:680)}else clearInterval(mt)};
-const cv=document.getElementById("cv"),cx=cv.getContext("2d");let W=0,H2=0;const ps=Array.from({length:48},()=>({x:Math.random()*1400,y:Math.random()*900,r:1.5+Math.random()*3,v:.5+Math.random()*1,ph:Math.random()*6}));
-function rsz(){W=cv.width=innerWidth;H2=cv.height=innerHeight}rsz();addEventListener("resize",rsz);
-(function tk(){cx.clearRect(0,0,W,H2);if(D.particle!=="none"){ps.forEach(p=>{p.ph+=.025;if(D.particle==="snow"){p.y+=p.v*.85;p.x+=Math.sin(p.ph)*.5;if(p.y>H2)p.y=-8;cx.fillStyle="rgba(255,255,255,.85)";cx.beginPath();cx.arc(p.x%W,p.y,p.r,0,6.28);cx.fill()}else if(D.particle==="petals"){p.y+=p.v*.7;p.x+=Math.sin(p.ph)*.8;if(p.y>H2)p.y=-10;cx.fillStyle="rgba(232,162,174,.65)";cx.beginPath();cx.ellipse(p.x%W,p.y,p.r*1.8,p.r*.9,p.ph,0,6.28);cx.fill()}else{p.y-=p.v*.3;if(p.y<0)p.y=H2;cx.fillStyle="rgba(235,198,118,.55)";cx.beginPath();cx.arc(p.x%W,p.y,p.r*.8,0,6.28);cx.fill()}})}requestAnimationFrame(tk)})();
-setInterval(()=>{if(paused||idx===tot-1||!document.getElementById("lb").classList.contains("h"))return;prog+=80/D.speedMs;if(prog>=1)show(idx+1);else upd()},80);show(0);
+"use strict";
+${escapeHtml.toString()}
+${mountPlayer.toString()}
+mountPlayer(...${json}, escapeHtml, true).open();
 </script></body></html>`;
 
     const blob = new Blob([html], { type: "text/html;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `suksan-${state.occasion}-story.html`;
+    a.download = `suksan-${occ.id}-story.html`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-    showToast(t.toastExported, 3200);
+    showToast(t.toastExported, 5000);
   }
 
   // -------------------------------------------------------------------------
@@ -1132,33 +1021,58 @@ setInterval(()=>{if(paused||idx===tot-1||!document.getElementById("lb").classLis
   // -------------------------------------------------------------------------
   document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyI18n(b.dataset.lang, true)));
   document.querySelectorAll(".mobile-tab").forEach((tab) => tab.addEventListener("click", () => {
+    if (tab.classList.contains("active")) return;
     document.querySelectorAll(".mobile-tab").forEach((x) => x.classList.remove("active"));
+    const studio = document.querySelector(".studio");
+    if (tab.dataset.tab === "board") state.editScroll = studio.scrollTop;
     tab.classList.add("active");
+    document.querySelectorAll(".mobile-tab").forEach(x => x.setAttribute("aria-pressed", String(x === tab)));
     el.body.classList.toggle("mobile-show-board", tab.dataset.tab === "board");
+    studio.scrollTop = tab.dataset.tab === "edit" ? state.editScroll || 0 : 0;
   }));
 
-  el.galleryDropzone.addEventListener("click", () => el.galleryInput.click());
+  portraitScreen.addEventListener("change", () => { syncThemeClass(); renderThemes(); });
+  el.galleryDropzone.addEventListener("click", () => {
+    if (!state.importing) el.galleryInput.click();
+  });
+  el.galleryDropzone.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.galleryDropzone.click(); }
+  });
   el.galleryInput.addEventListener("change", (e) => { handleFiles(e.target.files); el.galleryInput.value = ""; });
   ["dragenter", "dragover"].forEach((ev) => el.galleryDropzone.addEventListener(ev, (e) => { e.preventDefault(); el.galleryDropzone.classList.add("dragover"); }));
   ["dragleave", "drop"].forEach((ev) => el.galleryDropzone.addEventListener(ev, (e) => { e.preventDefault(); el.galleryDropzone.classList.remove("dragover"); }));
   el.galleryDropzone.addEventListener("drop", (e) => handleFiles(e.dataTransfer?.files));
 
   el.loadDemoBtn.addEventListener("click", () => {
-    state.memories = I18N[state.lang].demoMemories.map((m, i) => ({ id: `demo-${Date.now()}-${i}`, ...m, isDemo: true }));
+    if (state.memories.length && (!showingDemo() || edited.has("samples")) && !window.confirm(I18N[state.lang].confirmDemo)) return;
+    el.toast.classList.add("hidden");
+    edited.delete("samples");
+    state.memories = demoMemories(state.occasion, state.lang);
+    $("galleryDetails").open = false;
     renderMemoryList(); renderPreviewBoard();
   });
-  el.clearPhotosBtn.addEventListener("click", () => { state.memories = []; renderMemoryList(); renderPreviewBoard(); });
+  el.clearPhotosBtn.addEventListener("click", () => {
+    if (!state.memories.length || ((!showingDemo() || edited.has("samples")) && !window.confirm(I18N[state.lang].confirmClear))) return;
+    removePhotos();
+  });
 
-  el.inputStoryTitle.addEventListener("input", () => { state.title = el.inputStoryTitle.value; renderPreviewBoard(); });
-  el.inputTo.addEventListener("input", () => { state.to = el.inputTo.value; renderPreviewBoard(); });
-  el.inputFrom.addEventListener("input", () => { state.from = el.inputFrom.value; });
-  el.inputClosing.addEventListener("input", () => { state.closing = el.inputClosing.value; });
+  for (const [input, key] of [[el.inputStoryTitle, "title"], [el.inputTo, "to"], [el.inputFrom, "from"], [el.inputClosing, "closing"]]) {
+    input.addEventListener("input", () => {
+      edited.add(key);
+      state[key] = input.value;
+      if (key === "title" || key === "to") renderPreviewBoard();
+    });
+  }
 
-  el.musicSelect.addEventListener("change", () => { state.track = el.musicSelect.value; Music.restartIfPlaying(); });
+  el.musicSelect.addEventListener("change", () => { edited.add("track"); state.track = el.musicSelect.value; Music.restartIfPlaying(); });
   el.speedSelect.addEventListener("change", () => { state.speed = el.speedSelect.value; });
 
   el.musicBtn.addEventListener("click", () => Music.toggle());
-  el.playerMusicBtn.addEventListener("click", () => Music.toggle());
+
+
+  $("mobilePlayBtn").addEventListener("click", openStoryPlayer);
+  $("mobileSaveBtn").addEventListener("click", exportStandaloneHtml);
+  $("boardExportBtn").addEventListener("click", exportStandaloneHtml);
 
   el.createStoryTopBtn.addEventListener("click", openStoryPlayer);
   el.createStoryBtn.addEventListener("click", openStoryPlayer);
@@ -1166,27 +1080,12 @@ setInterval(()=>{if(paused||idx===tot-1||!document.getElementById("lb").classLis
   el.exportHtmlBtn.addEventListener("click", exportStandaloneHtml);
   el.playerExportBtn.addEventListener("click", exportStandaloneHtml);
 
-  el.closePlayerBtn.addEventListener("click", closeStoryPlayer);
-  el.prevZone.addEventListener("click", () => renderSlide(state.slideIndex - 1));
-  el.nextZone.addEventListener("click", () => renderSlide(state.slideIndex + 1));
-  el.playerPauseBtn.addEventListener("click", () => {
-    state.paused = !state.paused;
-    el.pauseIcon.classList.toggle("hidden", state.paused);
-    el.playIcon.classList.toggle("hidden", !state.paused);
+  window.addEventListener("beforeunload", e => {
+    if ([...edited].some(k => k !== "track") || (state.memories.length && !showingDemo())) {
+      e.preventDefault();
+      e.returnValue = true;
+    }
   });
-
-  el.closeLightboxBtn.addEventListener("click", () => el.lightbox.classList.add("hidden"));
-  el.lightbox.addEventListener("click", (e) => { if (e.target === el.lightbox) el.lightbox.classList.add("hidden"); });
-
-  window.addEventListener("keydown", (e) => {
-    if (el.storyPlayer.classList.contains("hidden")) return;
-    if (!el.lightbox.classList.contains("hidden")) { if (e.key === "Escape") el.lightbox.classList.add("hidden"); return; }
-    if (e.key === "ArrowRight") renderSlide(state.slideIndex + 1);
-    else if (e.key === "ArrowLeft") renderSlide(state.slideIndex - 1);
-    else if (e.key === "Escape") closeStoryPlayer();
-    else if (e.key === " ") { e.preventDefault(); state.paused = !state.paused; el.pauseIcon.classList.toggle("hidden", state.paused); el.playIcon.classList.toggle("hidden", !state.paused); }
-  });
-
   el.inputStoryTitle.value = state.title;
   el.inputTo.value = state.to;
   el.inputFrom.value = state.from;
